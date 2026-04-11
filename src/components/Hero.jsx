@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaFire, FaCalendarCheck, FaUtensils } from 'react-icons/fa';
 
-const VIDEO_SRC_1 = 'https://cdn.pixabay.com/video/2023/03/02/152830-804130714_large.mp4';
-const VIDEO_SRC_2 = 'https://cdn.pixabay.com/video/2023/03/02/152830-804130714_large.mp4';
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1708388465114-890ae1a96f20?fm=jpg&q=80&w=4000&auto=format&fit=crop';
 
 const Hero = () => {
   return (
@@ -18,42 +17,29 @@ const Hero = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        backgroundColor: '#000'
       }}
     >
 
       {/* ══════════════════════════════════════
-          LAYER 0 — Full-screen looping video
+          LAYER 0 — Ultra-Luxury Flat-Lay Image
       ══════════════════════════════════════ */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
+      <div
         style={{
           position: 'absolute',
           inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: 'center 40%',
+          backgroundImage: `url('${HERO_IMAGE}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           zIndex: 0,
-          animation: 'heroZoom 24s ease-in-out infinite alternate',
-          filter: 'brightness(1.05) saturate(1.2) contrast(1.05)',
+          animation: 'heroSubtleZoom 40s ease-in-out infinite alternate',
+          filter: 'brightness(0.85) contrast(1.1)',
         }}
-      >
-        <source src={VIDEO_SRC_1} type="video/mp4" />
-        <source src={VIDEO_SRC_2} type="video/mp4" />
-        <img
-          src="/gallery_grill_1775666041034.png"
-          alt="Smoke BBQ Grill"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-      </video>
+      />
 
       {/* ══════════════════════════════════════
-          LAYER 1 — Multi-layer cinematic scrim
-          Darker in centre-bottom for text clarity
+          LAYER 1 — Cinematic Gradient Scrim
       ══════════════════════════════════════ */}
       <div
         aria-hidden="true"
@@ -63,85 +49,34 @@ const Hero = () => {
           zIndex: 1,
           background: `
             linear-gradient(to bottom,
-              rgba(5,5,5,0.55) 0%,
-              rgba(5,5,5,0.45) 30%,
-              rgba(5,5,5,0.70) 70%,
-              rgba(5,5,5,0.95) 100%
-            )
+              rgba(0,0,0,0.4) 0%,
+              rgba(0,0,0,0.2) 50%,
+              rgba(0,0,0,0.6) 80%,
+              rgba(5,5,5,1) 100%
+            ),
+            radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%)
           `,
         }}
       />
 
       {/* ══════════════════════════════════════
-          LAYER 2 — Pulsing red vignette glow
+          LAYER 2 — Subtle Ambient Glow
       ══════════════════════════════════════ */}
       <motion.div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse at 50% 70%, rgba(160,0,0,0.30) 0%, rgba(80,0,0,0.10) 45%, transparent 70%)',
+          background: 'radial-gradient(ellipse at 50% 70%, rgba(160,0,0,0.15) 0%, transparent 70%)',
           zIndex: 2,
           pointerEvents: 'none',
         }}
-        animate={{ opacity: [0.5, 1, 0.6, 1, 0.5] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        animate={{ opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       {/* ══════════════════════════════════════
-          LAYER 3 — Ember particles (subtle)
-      ══════════════════════════════════════ */}
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 3, pointerEvents: 'none' }}>
-        {[
-          { left: '20%', bottom: '18%', size: 4, dur: 3.4, del: 0.0 },
-          { left: '32%', bottom: '12%', size: 3, dur: 2.9, del: 0.8 },
-          { left: '48%', bottom: '20%', size: 5, dur: 3.7, del: 1.3 },
-          { left: '63%', bottom: '15%', size: 4, dur: 3.0, del: 0.5 },
-          { left: '75%', bottom: '22%', size: 3, dur: 4.0, del: 2.0 },
-          { left: '85%', bottom: '10%', size: 5, dur: 3.2, del: 1.1 },
-          { left: '55%', bottom: '28%', size: 4, dur: 2.7, del: 1.7 },
-          { left: '12%', bottom: '25%', size: 3, dur: 3.5, del: 0.3 },
-        ].map((e, i) => (
-          <motion.div
-            key={i}
-            style={{
-              position: 'absolute',
-              left: e.left,
-              bottom: e.bottom,
-              width: `${e.size}px`,
-              height: `${e.size}px`,
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, #ff3300, #880000)',
-              boxShadow: '0 0 8px #ff2200',
-            }}
-            animate={{
-              y:       [0, -(80 + i * 10)],
-              x:       [0, i % 2 === 0 ? 15 : -12],
-              opacity: [0.85, 0.4, 0],
-              scale:   [1, 0.4, 0],
-            }}
-            transition={{ duration: e.dur, repeat: Infinity, delay: e.del, ease: 'easeOut' }}
-          />
-        ))}
-      </div>
-
-      {/* ══════════════════════════════════════
-          LAYER 4 — Bottom fade to page
-      ══════════════════════════════════════ */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: 0, left: 0, right: 0,
-          height: '140px',
-          background: 'linear-gradient(transparent, rgba(10,10,10,1))',
-          zIndex: 4,
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* ══════════════════════════════════════
-          LAYER 5 — CENTERED HERO CONTENT
+          LAYER 3 — Responsive Content
       ══════════════════════════════════════ */}
       <Container
         style={{
@@ -164,22 +99,23 @@ const Hero = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              background: 'rgba(180,0,0,0.25)',
-              border: '1px solid rgba(200,0,0,0.5)',
-              backdropFilter: 'blur(8px)',
-              borderRadius: '30px',
-              padding: '8px 22px',
+              background: 'rgba(180,0,0,0.15)',
+              border: '1px solid rgba(255,0,0,0.3)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '50px',
+              padding: '10px 24px',
               fontFamily: 'var(--font-heading)',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              letterSpacing: '3px',
+              fontSize: '0.8rem',
+              fontWeight: 800,
+              letterSpacing: '4px',
               textTransform: 'uppercase',
               color: '#fff',
-              marginBottom: '28px',
+              marginBottom: '32px',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
             }}
           >
             <FaFire style={{ color: '#ff4444' }} />
-            Chennai's Finest BBQ Experience
+            The Ultimate Tabletop BBQ
             <FaFire style={{ color: '#ff4444' }} />
           </span>
         </motion.div>
@@ -190,214 +126,99 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut', delay: 0.5 }}
           style={{
-            fontSize: 'clamp(2.8rem, 6vw, 5.5rem)',
+            fontSize: 'clamp(3rem, 8vw, 6rem)',
             fontWeight: 900,
-            lineHeight: 1.05,
-            marginBottom: '12px',
+            lineHeight: 1,
+            marginBottom: '16px',
             color: '#ffffff',
-            textShadow: '0 4px 30px rgba(0,0,0,0.9), 0 2px 8px rgba(0,0,0,0.8)',
-            letterSpacing: '-1px',
+            textShadow: '0 10px 40px rgba(0,0,0,1), 0 0 20px rgba(0,0,0,0.5)',
+            letterSpacing: '-2px',
           }}
         >
-          Unlimited Grills.
+          Savor the <span style={{ color: '#ff3333' }}>Fire.</span>
         </motion.h1>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.85, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.3, ease: 'easeOut', delay: 1.0 }}
-          style={{ marginBottom: '28px' }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, delay: 0.8 }}
+          style={{ marginBottom: '32px' }}
         >
           <span
             style={{
               fontFamily: 'var(--font-cursive)',
-              fontSize: 'clamp(3rem, 7vw, 6rem)',
-              color: '#ff3333',
-              textTransform: 'none',
-              textShadow: '0 0 50px rgba(220,0,0,0.8), 0 4px 20px rgba(0,0,0,0.9)',
-              display: 'block',
-              lineHeight: 1.15,
+              fontSize: 'clamp(2.5rem, 6vw, 5rem)',
+              color: '#ff2222',
+              textShadow: '0 0 30px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)',
+              lineHeight: 1,
             }}
           >
-            Unlimited Happiness.
+            Experience the Smoke.
           </span>
         </motion.div>
-
-        {/* Divider line */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.3 }}
-          style={{
-            width: '80px',
-            height: '2px',
-            background: 'linear-gradient(90deg, transparent, #cc0000, transparent)',
-            marginBottom: '24px',
-          }}
-        />
 
         {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
+          transition={{ duration: 0.8, delay: 1.2 }}
           style={{
-            fontSize: 'clamp(1rem, 2vw, 1.2rem)',
-            maxWidth: '620px',
-            color: '#f0f0f0',
-            lineHeight: 1.85,
-            marginBottom: '48px',
-            textShadow: '0 2px 12px rgba(0,0,0,0.9)',
-            fontWeight: 400,
+            fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+            maxWidth: '700px',
+            color: '#ffffff',
+            lineHeight: 1.8,
+            marginBottom: '56px',
+            fontWeight: 500,
+            textShadow: '0 4px 20px rgba(0,0,0,0.9)'
           }}
         >
-          Step into a world of sizzling flavors at Smoke BBQ. From live grills at your
-          table to an indulgent buffet spread, every visit is a feast worth remembering.
+          Elevate your dining with our premium live-grill experience. Fresh ingredients, 
+          bold spices, and the perfect sear — all at your own table.
         </motion.p>
 
-        {/* ── LUXURY BUTTONS ── */}
+        {/* Luxury Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.6 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'center' }}
+          transition={{ duration: 0.8, delay: 1.5 }}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', justifyContent: 'center' }}
         >
-          {/* Primary — Book Now */}
           <Link
             to="/reservations"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: 'linear-gradient(135deg, #cc0000 0%, #880000 100%)',
-              color: '#fff',
-              fontFamily: 'var(--font-heading)',
-              fontWeight: 800,
-              fontSize: '0.85rem',
-              letterSpacing: '2.5px',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              padding: '18px 44px',
-              borderRadius: '2px',
-              border: 'none',
-              boxShadow: '0 4px 20px rgba(200,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15)',
-              transition: 'all 0.35s cubic-bezier(0.4,0,0.2,1)',
-              position: 'relative',
-              overflow: 'hidden',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = 'translateY(-3px)';
-              e.currentTarget.style.boxShadow = '0 10px 35px rgba(200,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(200,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15)';
+            className="btn btn-fire btn-lg px-5 py-3"
+            style={{ 
+              borderRadius: '50px', 
+              fontWeight: 800, 
+              letterSpacing: '2px', 
+              fontSize: '1rem',
+              boxShadow: '0 15px 40px rgba(255,50,0,0.3)'
             }}
           >
-            <FaCalendarCheck size={16} />
-            Book Your Table
+            <FaCalendarCheck className="me-2" /> Book a Table
           </Link>
 
-          {/* Secondary — View Menu (glass effect) */}
           <Link
             to="/menu"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: 'rgba(255,255,255,0.08)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              color: '#fff',
-              fontFamily: 'var(--font-heading)',
-              fontWeight: 800,
-              fontSize: '0.85rem',
-              letterSpacing: '2.5px',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              padding: '17px 44px',
-              borderRadius: '2px',
-              border: '1.5px solid rgba(255,255,255,0.35)',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)',
-              transition: 'all 0.35s cubic-bezier(0.4,0,0.2,1)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.16)';
-              e.currentTarget.style.border = '1.5px solid rgba(255,255,255,0.6)';
-              e.currentTarget.style.transform = 'translateY(-3px)';
-              e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.08)';
-              e.currentTarget.style.border = '1.5px solid rgba(255,255,255,0.35)';
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)';
+            className="btn btn-outline-light btn-lg px-5 py-3"
+            style={{ 
+              borderRadius: '50px', 
+              fontWeight: 800, 
+              letterSpacing: '2px', 
+              fontSize: '1rem',
+              backdropFilter: 'blur(5px)',
+              borderWidth: '2px'
             }}
           >
-            <FaUtensils size={15} />
-            Explore Menu
+            <FaUtensils className="me-2" /> Explore Menu
           </Link>
-        </motion.div>
-
-        {/* Quick stats row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.9 }}
-          style={{
-            display: 'flex',
-            gap: '48px',
-            marginTop: '60px',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            padding: '24px 40px',
-            background: 'rgba(0,0,0,0.40)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: '4px',
-          }}
-        >
-          {[
-            { num: '3',    label: 'Branches'     },
-            { num: '100+', label: 'Menu Items'   },
-            { num: '50K+', label: 'Happy Guests' },
-          ].map((stat, i) => (
-            <div key={i} style={{ textAlign: 'center' }}>
-              <div
-                style={{
-                  fontSize: '1.9rem',
-                  fontWeight: 900,
-                  color: '#ff3333',
-                  fontFamily: 'var(--font-heading)',
-                  lineHeight: 1,
-                  textShadow: '0 0 20px rgba(200,0,0,0.6)',
-                }}
-              >
-                {stat.num}
-              </div>
-              <div
-                style={{
-                  fontSize: '0.68rem',
-                  letterSpacing: '2.5px',
-                  color: 'rgba(220,220,220,0.8)',
-                  textTransform: 'uppercase',
-                  marginTop: '6px',
-                  fontFamily: 'var(--font-heading)',
-                  fontWeight: 600,
-                }}
-              >
-                {stat.label}
-              </div>
-            </div>
-          ))}
         </motion.div>
       </Container>
 
       {/* Keyframes */}
       <style>{`
-        @keyframes heroZoom {
+        @keyframes heroSlowZoom {
           from { transform: scale(1.0); }
-          to   { transform: scale(1.07); }
+          to   { transform: scale(1.15); }
         }
       `}</style>
     </section>
