@@ -88,7 +88,7 @@ const Hero = () => {
           alignItems: 'center',
         }}
       >
-        {/* Eyebrow badge */}
+        {/* Eyebrow badge - Matching Screenshot */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -98,64 +98,72 @@ const Hero = () => {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              background: 'rgba(180,0,0,0.15)',
-              border: '1px solid rgba(255,0,0,0.3)',
-              backdropFilter: 'blur(10px)',
+              gap: '12px',
+              background: 'rgba(100,20,0,0.6)', 
               borderRadius: '50px',
-              padding: '10px 24px',
+              padding: '10px 30px',
               fontFamily: 'var(--font-heading)',
               fontSize: '0.8rem',
               fontWeight: 800,
-              letterSpacing: '4px',
+              letterSpacing: '3px',
               textTransform: 'uppercase',
               color: '#fff',
               marginBottom: '32px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
             }}
           >
             <FaFire style={{ color: '#ff4444' }} />
-            The Ultimate Tabletop BBQ
+            Chennai's Finest BBQ Experience
             <FaFire style={{ color: '#ff4444' }} />
           </span>
         </motion.div>
 
-        {/* Main Headline */}
+        {/* Main Headline - Optimized Size */}
         <motion.h1
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut', delay: 0.5 }}
           style={{
-            fontSize: 'clamp(3rem, 8vw, 6rem)',
+            fontSize: 'clamp(2.5rem, 8vw, 5.5rem)',
             fontWeight: 900,
-            lineHeight: 1,
-            marginBottom: '16px',
+            lineHeight: 1.1,
+            marginBottom: '10px',
             color: '#ffffff',
-            textShadow: '0 10px 40px rgba(0,0,0,1), 0 0 20px rgba(0,0,0,0.5)',
-            letterSpacing: '-2px',
+            textShadow: '0 8px 30px rgba(0,0,0,0.9)',
+            letterSpacing: '1px',
+            textTransform: 'uppercase'
           }}
         >
-          Savor the <span style={{ color: '#ff3333' }}>Fire.</span>
+          Unlimited Grills.
         </motion.h1>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.8 }}
-          style={{ marginBottom: '32px' }}
+          style={{ marginBottom: '24px', position: 'relative', zIndex: 6 }}
         >
           <span
             style={{
               fontFamily: 'var(--font-cursive)',
-              fontSize: 'clamp(2.5rem, 6vw, 5rem)',
-              color: '#ff2222',
-              textShadow: '0 0 30px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)',
+              fontSize: 'clamp(2.2rem, 6vw, 4.5rem)',
+              color: '#ff3333', 
+              textShadow: '0 4px 15px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.2)',
               lineHeight: 1,
+              display: 'block',
+              fontWeight: 500
             }}
           >
-            Experience the Smoke.
+            Unlimited Happiness.
           </span>
         </motion.div>
+
+        {/* Separator Line */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.8, delay: 1.1 }}
+          style={{ width: '50px', height: '2.5px', background: '#ff3333', marginBottom: '32px' }}
+        />
 
         {/* Subtitle */}
         <motion.p
@@ -163,53 +171,74 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2 }}
           style={{
-            fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-            maxWidth: '700px',
+            fontSize: 'clamp(1rem, 1.2vw, 1.1rem)',
+            maxWidth: '650px',
             color: '#ffffff',
-            lineHeight: 1.8,
-            marginBottom: '56px',
-            fontWeight: 500,
-            textShadow: '0 4px 20px rgba(0,0,0,0.9)'
+            lineHeight: 1.7,
+            marginBottom: '48px',
+            fontWeight: 400,
+            opacity: 0.95,
+            textShadow: '0 2px 10px rgba(0,0,0,0.8)'
           }}
         >
-          Elevate your dining with our premium live-grill experience. Fresh ingredients, 
-          bold spices, and the perfect sear — all at your own table.
+          Step into a world of sizzling flavors at Smoke BBQ. From live grills at your
+          table to an indulgent buffet spread, every visit is a feast worth 
+          remembering.
         </motion.p>
 
-        {/* Luxury Buttons */}
+        {/* Buttons - Enhanced Glass Effect */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', justifyContent: 'center' }}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'center' }}
         >
           <Link
             to="/reservations"
-            className="btn btn-fire btn-lg px-5 py-3"
             style={{ 
-              borderRadius: '50px', 
-              fontWeight: 800, 
-              letterSpacing: '2px', 
-              fontSize: '1rem',
-              boxShadow: '0 15px 40px rgba(255,50,0,0.3)'
+              background: 'rgba(204, 0, 0, 0.85)',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              color: '#fff',
+              fontSize: '0.9rem',
+              fontWeight: 800,
+              padding: '16px 36px',
+              borderRadius: '50px',
+              textDecoration: 'none',
+              textTransform: 'uppercase',
+              letterSpacing: '2px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              border: '1px solid rgba(255,255,255,0.1)',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.3)'
             }}
           >
-            <FaCalendarCheck className="me-2" /> Book a Table
+            <FaCalendarCheck /> Book Your Table
           </Link>
 
           <Link
             to="/menu"
-            className="btn btn-outline-light btn-lg px-5 py-3"
             style={{ 
-              borderRadius: '50px', 
-              fontWeight: 800, 
-              letterSpacing: '2px', 
-              fontSize: '1rem',
-              backdropFilter: 'blur(5px)',
-              borderWidth: '2px'
+              background: 'rgba(255, 255, 255, 0.1)',
+              backdropFilter: 'blur(15px)',
+              WebkitBackdropFilter: 'blur(15px)',
+              border: '1.5px solid rgba(255,255,255,0.3)',
+              color: '#fff',
+              fontSize: '0.9rem',
+              fontWeight: 800,
+              padding: '16px 36px',
+              borderRadius: '50px',
+              textDecoration: 'none',
+              textTransform: 'uppercase',
+              letterSpacing: '2px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.3)'
             }}
           >
-            <FaUtensils className="me-2" /> Explore Menu
+            <FaUtensils /> Explore Menu
           </Link>
         </motion.div>
       </Container>
