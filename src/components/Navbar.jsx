@@ -50,7 +50,29 @@ const Navigation = () => {
             <Nav.Link as={NavLink} to="/contact">Contact</Nav.Link>
           </Nav>
           <div className="ms-lg-4 mt-3 mt-lg-0" onClick={() => setExpanded(false)}>
-            <NavLink to="/reservations" className="btn btn-fire btn-sm">
+            <NavLink 
+              to="/reservations" 
+              style={{
+                background: '#cc0000',
+                color: '#fff',
+                fontFamily: 'var(--font-heading)',
+                fontWeight: 800,
+                fontSize: '0.75rem',
+                letterSpacing: '1.5px',
+                textTransform: 'uppercase',
+                padding: '12px 24px',
+                borderRadius: '2px',
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 4px 15px rgba(204,0,0,0.3)',
+                transition: 'all 0.3s ease',
+                border: 'none'
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#e60000'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(204,0,0,0.5)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(204,0,0,0.3)'; }}
+            >
               📅 Book Now
             </NavLink>
           </div>
