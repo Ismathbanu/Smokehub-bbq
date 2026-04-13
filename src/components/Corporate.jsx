@@ -253,12 +253,12 @@ const Corporate = () => {
 
         <Container style={{ position: 'relative', zIndex: 2 }}>
           <ScrollReveal direction="up" delay={0.2}>
-            <div 
-              style={{ 
-                background: 'rgba(5,5,5,0.4)', 
-                backdropFilter: 'blur(12px)', 
-                padding: '80px 40px', 
-                borderRadius: '32px', 
+            <div
+              style={{
+                background: 'rgba(5,5,5,0.4)',
+                backdropFilter: 'blur(12px)',
+                padding: '80px 40px',
+                borderRadius: '32px',
                 border: '1px solid rgba(255,107,0,0.2)',
                 boxShadow: '0 40px 100px rgba(0,0,0,0.9)'
               }}
@@ -269,9 +269,9 @@ const Corporate = () => {
               </span>
               <h2
                 className="text-white mb-4"
-                style={{ 
-                  fontFamily: 'var(--font-heading)', 
-                  fontSize: 'clamp(2.8rem, 7vw, 4.5rem)', 
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: 'clamp(2.8rem, 7vw, 4.5rem)',
                   fontWeight: 900,
                   textShadow: '0 10px 40px rgba(0,0,0,1)',
                   lineHeight: 1.05,
@@ -286,7 +286,7 @@ const Corporate = () => {
               </h2>
               <p
                 style={{
-                  color: 'rgba(255,255,255,0.9)', 
+                  color: 'rgba(255,255,255,0.9)',
                   maxWidth: '800px',
                   margin: '40px auto 60px',
                   fontSize: '1.25rem',
@@ -295,41 +295,19 @@ const Corporate = () => {
                   textShadow: '0 2px 15px rgba(0,0,0,0.8)'
                 }}
               >
-                Experience the perfect blend of luxury dining and seamless professional service. 
+                Experience the perfect blend of luxury dining and seamless professional service.
                 Our team handles every detail — you focus on the networking.
               </p>
-              
+
               <div className="d-flex flex-wrap gap-4 justify-content-center">
-                <Link 
-                  to="/reservations" 
-                  className="btn-custom-glow" 
-                  style={{ 
-                    padding: '18px 45px', 
-                    fontSize: '1.1rem', 
-                    fontWeight: 800, 
-                    borderRadius: '50px',
-                    background: 'var(--fire-orange)',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                    boxShadow: '0 15px 45px rgba(255,107,0,0.4)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-5px) scale(1.05)'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(255,107,0,0.6)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = '0 15px 45px rgba(255,107,0,0.4)'; }}
-                >
-                  <FaCalendarCheck className="me-2" /> Book Your Event
-                </Link>
-                
-                <a 
-                  href="tel:+919876543210" 
-                  style={{ 
-                    padding: '18px 45px', 
-                    fontSize: '1.1rem', 
-                    fontWeight: 800, 
+
+
+                <a
+                  href="tel:+919876543210"
+                  style={{
+                    padding: '18px 45px',
+                    fontSize: '1.1rem',
+                    fontWeight: 800,
                     borderRadius: '50px',
                     background: '#cc0000',
                     color: '#fff',
@@ -347,15 +325,15 @@ const Corporate = () => {
                 >
                   <FaPhoneAlt className="me-2" /> Call Sales
                 </a>
-                
+
                 <a
                   href="https://wa.me/919876543210?text=Hi%2C%20I'm%20interested%20in%20a%20corporate%20booking%20at%20Smoke%20Hub"
                   target="_blank"
                   rel="noreferrer"
-                  style={{ 
-                    padding: '18px 45px', 
-                    fontSize: '1.1rem', 
-                    fontWeight: 800, 
+                  style={{
+                    padding: '18px 45px',
+                    fontSize: '1.1rem',
+                    fontWeight: 800,
                     borderRadius: '50px',
                     background: '#25D366',
                     color: '#fff',
