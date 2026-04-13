@@ -144,7 +144,7 @@ const Offers = () => {
               textShadow: '0 4px 20px rgba(255,0,0,0.4)'
             }}
           >
-            Premium <span style={{ fontFamily: 'var(--font-cursive)', color: '#ff2222', textTransform: 'none', fontWeight: 500, fontSize: '1.2em' }}>Offers</span>
+            Premium <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Offers</span>
           </h2>
           <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
           <p style={{ color: '#e0e0e0', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', fontWeight: 500 }}>
@@ -289,24 +289,6 @@ const Offers = () => {
                         >
                           {offer.highlight}
                         </span>
-                        <Link
-                          to="/reservations"
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            color: offer.color,
-                            fontSize: '0.9rem',
-                            fontWeight: 800,
-                            textDecoration: 'none',
-                            letterSpacing: '1px',
-                            textTransform: 'uppercase'
-                          }}
-                          onMouseEnter={(e) => e.target.style.color = '#ffffff'}
-                          onMouseLeave={(e) => e.target.style.color = offer.color}
-                        >
-                          Claim Now <FaArrowRight />
-                        </Link>
                       </div>
                     </div>
 

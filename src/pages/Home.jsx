@@ -31,12 +31,12 @@ const fadeRight = {
 
 const Home = () => {
   const features = [
-    { icon: <FaFire />,         label: 'Live Charcoal Grill',  color: '#cc0000' },
-    { icon: <FaUtensils />,    label: 'Unlimited Buffet',      color: '#aa0000' },
-    { icon: <FaLeaf />,        label: 'Veg & Non-Veg',         color: '#cc0000' },
-    { icon: <FaGlassCheers />, label: 'Family & Corporate',    color: '#aa0000' },
-    { icon: <FaAward />,       label: '50,000+ Happy Guests',  color: '#cc0000' },
-    { icon: <FaStar />,        label: '4.9 ★ Rated',           color: '#aa0000' },
+    { icon: <FaFire />, label: 'Live Charcoal Grill', color: '#cc0000' },
+    { icon: <FaUtensils />, label: 'Unlimited Buffet', color: '#aa0000' },
+    { icon: <FaLeaf />, label: 'Veg & Non-Veg', color: '#cc0000' },
+    { icon: <FaGlassCheers />, label: 'Family & Corporate', color: '#aa0000' },
+    { icon: <FaAward />, label: '50,000+ Happy Guests', color: '#cc0000' },
+    { icon: <FaStar />, label: '4.9 ★ Rated', color: '#aa0000' },
   ];
 
   return (
@@ -195,14 +195,11 @@ const Home = () => {
                 </motion.h2>
                 <motion.div variants={fadeUp} style={{ marginBottom: '32px' }}>
                   <span
+                    className="premium-glow-text"
                     style={{
-                      fontFamily: 'var(--font-cursive)',
                       fontSize: 'clamp(2.4rem, 4.5vw, 4rem)',
-                      color: '#cc0000',
-                      textShadow: '0 0 30px rgba(200,0,0,0.5)',
                       display: 'block',
                       lineHeight: 1.15,
-                      textTransform: 'none',
                     }}
                   >
                     Meets Great Moments.
@@ -219,7 +216,8 @@ const Home = () => {
                     whileInView={{ width: '80px' }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-                    style={{ height: '3px', background: 'linear-gradient(90deg, #cc0000, transparent)', borderRadius: '2px' }}
+                    className="premium-glow-line"
+                    style={{ margin: '0' }}
                   />
                 </motion.div>
 
@@ -228,7 +226,7 @@ const Home = () => {
                   variants={fadeUp}
                   style={{ color: 'rgba(195,195,195,0.9)', fontSize: '1.05rem', lineHeight: 1.9, marginBottom: '16px' }}
                 >
-                  At Smoke BBQ, we bring people together over fire, flavor, and unforgettable
+                  At Smoke Hub, we bring people together over fire, flavor, and unforgettable
                   dining experiences. With branches in T Nagar, Chromepet, and Madurai, we serve
                   a carefully curated buffet featuring live grills, global flavors, and indulgent desserts.
                 </motion.p>
@@ -237,7 +235,7 @@ const Home = () => {
                   style={{ color: 'rgba(180,180,180,0.8)', fontSize: '1rem', lineHeight: 1.85, marginBottom: '40px' }}
                 >
                   Whether it's a family gathering, a corporate celebration, or just a craving
-                  you can't ignore — Smoke BBQ is where great food meets great moments.
+                  you can't ignore — Smoke Hub is where great food meets great moments.
                 </motion.p>
 
                 {/* Feature pills grid */}
@@ -283,36 +281,36 @@ const Home = () => {
                   <Link
                     to="/about"
                     style={{
-                      display: 'inline-flex', alignItems: 'center', gap: '10px',
-                      background: 'linear-gradient(135deg, #cc0000, #880000)',
+                      display: 'inline-flex', alignItems: 'center', gap: '12px',
+                      background: '#cc0000',
                       color: '#fff', textDecoration: 'none',
                       fontFamily: 'var(--font-heading)', fontWeight: 800,
-                      fontSize: '0.82rem', letterSpacing: '2px', textTransform: 'uppercase',
-                      padding: '16px 36px', borderRadius: '2px',
-                      boxShadow: '0 4px 20px rgba(180,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.12)',
+                      fontSize: '0.85rem', letterSpacing: '2px', textTransform: 'uppercase',
+                      padding: '16px 40px', borderRadius: '2px',
+                      boxShadow: '0 8px 25px rgba(180,0,0,0.4)',
                       transition: 'all 0.3s ease',
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(180,0,0,0.55)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(180,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.12)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 12px 35px rgba(180,0,0,0.6)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(180,0,0,0.4)'; }}
                   >
-                    Our Story <FaArrowRight size={12} />
+                    About Us <FaArrowRight size={14} />
                   </Link>
                   <Link
                     to="/reservations"
                     style={{
-                      display: 'inline-flex', alignItems: 'center', gap: '10px',
+                      display: 'inline-flex', alignItems: 'center', gap: '12px',
                       background: 'transparent',
-                      color: '#ccc', textDecoration: 'none',
+                      color: '#ddd', textDecoration: 'none',
                       fontFamily: 'var(--font-heading)', fontWeight: 700,
-                      fontSize: '0.82rem', letterSpacing: '2px', textTransform: 'uppercase',
-                      padding: '15px 36px', borderRadius: '2px',
-                      border: '1px solid rgba(255,255,255,0.2)',
+                      fontSize: '0.85rem', letterSpacing: '2px', textTransform: 'uppercase',
+                      padding: '15px 40px', borderRadius: '2px',
+                      border: '1.5px solid rgba(255,50,50,0.4)',
                       transition: 'all 0.3s ease',
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = '#cc0000'; e.currentTarget.style.color = '#ff4444'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'; e.currentTarget.style.color = '#ccc'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = '#cc0000'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(204,0,0,0.1)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,50,50,0.4)'; e.currentTarget.style.color = '#ddd'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'translateY(0)'; }}
                   >
-                    Book a Table
+                    Book Your Table
                   </Link>
                 </motion.div>
               </motion.div>
@@ -353,9 +351,15 @@ const Home = () => {
                   letterSpacing: '-1px'
                 }}
               >
-                Our Signature <span style={{ fontFamily: 'var(--font-cursive)', color: '#ff2222', textTransform: 'none', fontWeight: 500, fontSize: '1.2em' }}>Dishes</span>
+                Our Signature <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Dishes</span>
               </h2>
-              <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: '120px' }}
+                viewport={{ once: true }}
+                className="premium-glow-line"
+                style={{ margin: '0 auto 24px' }}
+              />
               <p style={{ color: 'rgba(220,220,220,0.85)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto', fontWeight: 500 }}>
                 Experience 5-star quality straight from the grill. Our menu is carefully crafted by expert chefs to deliver unforgettable flavors, ranging from fiery live marinades to delicate sweet glazes.
               </p>
@@ -512,7 +516,7 @@ const Home = () => {
                 to="/menu"
                 style={{
                   display: 'inline-block',
-                  background: 'transparent',
+                  background: '#cc0000',
                   color: '#ffffff',
                   textDecoration: 'none',
                   fontFamily: 'var(--font-heading)',
@@ -520,16 +524,15 @@ const Home = () => {
                   fontSize: '0.9rem',
                   letterSpacing: '2px',
                   textTransform: 'uppercase',
-                  padding: '16px 40px',
-                  borderRadius: '4px',
-                  border: '2px solid rgba(255,50,50,0.6)',
+                  padding: '18px 48px',
+                  borderRadius: '2px',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 15px rgba(200,0,0,0.2)',
+                  boxShadow: '0 8px 30px rgba(200,0,0,0.4)',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,0,0,0.1)'; e.currentTarget.style.borderColor = '#ff3333'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(200,0,0,0.4)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(255,50,50,0.6)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(200,0,0,0.2)'; }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(200,0,0,0.6)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(200,0,0,0.4)'; }}
               >
-                View Full Menu
+                View Full Menu <FaArrowRight style={{ marginLeft: '10px' }} />
               </Link>
             </ScrollReveal>
           </div>
@@ -575,7 +578,7 @@ const Home = () => {
           <ScrollReveal direction="up" delay={0.1}>
             <Row className="justify-content-center text-center">
               <Col md={9} lg={7}>
-                <span 
+                <span
                   style={{
                     fontFamily: 'var(--font-heading)',
                     fontSize: '1rem',
@@ -591,23 +594,20 @@ const Home = () => {
                   The Invitation
                 </span>
                 <h2
-                  style={{ 
+                  style={{
                     color: '#ffffff',
-                    fontSize: 'clamp(2.5rem, 6vw, 4rem)', 
-                    fontWeight: 900, 
+                    fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+                    fontWeight: 900,
                     lineHeight: 1.1,
                     textShadow: '0 5px 25px rgba(0,0,0,0.8)'
                   }}
                 >
                   READY TO RUIN{' '}
                   <span
+                    className="premium-glow-text"
                     style={{
-                      fontFamily: 'var(--font-cursive)',
-                      color: '#ff3333',
-                      textTransform: 'none',
                       fontSize: '1.25em',
                       display: 'block',
-                      textShadow: '0 0 30px rgba(255,0,0,0.6), 0 5px 15px rgba(0,0,0,0.9)',
                     }}
                   >
                     Your Diet?
@@ -625,49 +625,9 @@ const Home = () => {
                   }}
                 >
                   Don't resist the temptation. Reserve your table now and step into a world of
-                  sizzling luxury at Smoke BBQ. Every visit is a feast worth remembering.
+                  sizzling luxury at Smoke Hub. Every visit is a feast worth remembering.
                 </p>
-                <div className="d-flex flex-wrap gap-4 justify-content-center">
-                  <Link 
-                    to="/reservations" 
-                    style={{
-                      background: 'linear-gradient(135deg, #ff2222, #b30000)',
-                      color: '#fff',
-                      textDecoration: 'none',
-                      fontFamily: 'var(--font-heading)',
-                      fontWeight: 800,
-                      fontSize: '1rem',
-                      letterSpacing: '1px',
-                      textTransform: 'uppercase',
-                      padding: '16px 45px',
-                      borderRadius: '6px',
-                      transition: 'all 0.3s ease',
-                      boxShadow: '0 8px 30px rgba(200,0,0,0.5)',
-                    }}
-                  >
-                    📅 Book Your Table
-                  </Link>
-                  <Link 
-                    to="/menu" 
-                    style={{
-                      background: 'rgba(0,0,0,0.6)',
-                      color: '#fff',
-                      textDecoration: 'none',
-                      fontFamily: 'var(--font-heading)',
-                      fontWeight: 800,
-                      fontSize: '1rem',
-                      letterSpacing: '1px',
-                      textTransform: 'uppercase',
-                      padding: '16px 45px',
-                      borderRadius: '6px',
-                      border: '2px solid rgba(255,50,50,0.8)',
-                      transition: 'all 0.3s ease',
-                      backdropFilter: 'blur(5px)'
-                    }}
-                  >
-                    Explore Menu
-                  </Link>
-                </div>
+                {/* Buttons removed as per request */}
               </Col>
             </Row>
           </ScrollReveal>

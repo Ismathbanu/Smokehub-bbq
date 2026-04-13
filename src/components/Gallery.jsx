@@ -82,7 +82,7 @@ const Gallery = () => {
             <div className="flame-divider" />
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
               Feel the warmth of our live grills, the aroma of global flavors, and the joy of dining together.
-              Take a glimpse into the Smoke BBQ experience.
+              Take a glimpse into the Smoke Hub experience.
             </p>
           </div>
         </ScrollReveal>

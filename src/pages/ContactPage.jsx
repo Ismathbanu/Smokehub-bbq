@@ -128,12 +128,12 @@ const ContactPage = () => {
                     <span style={{ color: 'var(--text-dim)', fontSize: '0.78rem', display: 'block', textTransform: 'uppercase', letterSpacing: '1px' }}>
                       Email
                     </span>
-                    <a href="mailto:info@smokebbq.in" style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.95rem' }}>
-                      info@smokebbq.in
+                    <a href="mailto:info@smokehub.in" style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.95rem' }}>
+                      info@smokehub.in
                     </a>
                     <br />
-                    <a href="mailto:corporate@smokebbq.in" style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.95rem' }}>
-                      corporate@smokebbq.in
+                    <a href="mailto:corporate@smokehub.in" style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.95rem' }}>
+                      corporate@smokehub.in
                     </a>
                   </div>
                 </div>

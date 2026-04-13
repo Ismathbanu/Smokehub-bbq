@@ -73,7 +73,7 @@ const Reviews = () => {
                 letterSpacing: '-1px'
               }}
             >
-              Stories Of <span style={{ fontFamily: 'var(--font-cursive)', color: '#ff2222', textTransform: 'none', fontWeight: 500, fontSize: '1.2em' }}>Taste</span>
+              Stories Of <span className="premium-glow-text">Taste</span>
             </h2>
             <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto' }} />
           </div>
@@ -110,11 +110,28 @@ const Reviews = () => {
                     }}
                   />
 
-                  {/* Stars */}
-                  <div style={{ display: 'flex', gap: '3px', marginBottom: '25px' }}>
-                    {[...Array(5)].map((_, i) => (
-                      <FaStar key={i} size={16} style={{ color: '#ffcc00', filter: 'drop-shadow(0 0 4px rgba(255,200,0,0.4))' }} />
-                    ))}
+                  {/* Stars & Location Tag */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
+                    <div style={{ display: 'flex', gap: '3px' }}>
+                      {[...Array(5)].map((_, i) => (
+                        <FaStar key={i} size={15} style={{ color: '#ffcc00', filter: 'drop-shadow(0 0 4px rgba(255,200,0,0.4))' }} />
+                      ))}
+                    </div>
+                    <span 
+                      style={{ 
+                        fontSize: '0.7rem', 
+                        fontWeight: 800, 
+                        color: 'rgba(255,255,255,0.5)', 
+                        background: 'rgba(255,51,51,0.1)', 
+                        padding: '4px 10px', 
+                        borderRadius: '4px',
+                        border: '1px solid rgba(255,51,51,0.2)',
+                        letterSpacing: '1px',
+                        textTransform: 'uppercase'
+                      }}
+                    >
+                      📍 {rev.branch}
+                    </span>
                   </div>
 
                   {/* Review Text */}
@@ -156,8 +173,8 @@ const Reviews = () => {
                       <h5 style={{ color: '#ffffff', fontFamily: 'var(--font-heading)', fontSize: '1.1rem', fontWeight: 800, margin: '0 0 4px 0' }}>
                         {rev.name}
                       </h5>
-                      <p style={{ color: '#ff4444', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', margin: 0 }}>
-                        {rev.role} • {rev.branch}
+                      <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', margin: 0 }}>
+                        {rev.role}
                       </p>
                     </div>
                   </div>

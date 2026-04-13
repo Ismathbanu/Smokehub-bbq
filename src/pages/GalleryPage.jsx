@@ -132,7 +132,7 @@ const GalleryPage = () => {
               </p>
               <p style={{ color: 'var(--text-dim)', fontSize: '0.82rem' }}>
                 📸 Follow us on{' '}
-                <a href="#" style={{ color: 'var(--fire-orange)' }}>@smokebbqofficial</a> for more sizzling content
+                <a href="#" style={{ color: 'var(--fire-orange)' }}>@smokehubofficial</a> for more sizzling content
               </p>
             </div>
           </ScrollReveal>

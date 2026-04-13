@@ -81,7 +81,7 @@ const Reservation = () => {
               <span style={{ color: 'var(--fire-orange)' }}>Experience</span>
             </h2>
             <p style={{ color: 'var(--text-gray)', marginBottom: '36px', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Reserve your table now for an unforgettable BBQ dining experience at Smoke BBQ.
+              Reserve your table now for an unforgettable BBQ dining experience at Smoke Hub.
             </p>
 
             {submitted ? (

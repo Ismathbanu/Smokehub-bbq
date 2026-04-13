@@ -34,7 +34,7 @@ const Footer = () => {
                   letterSpacing: '1px',
                 }}
               >
-                Smoke <span style={{ color: 'var(--fire-orange)' }}>BBQ</span>
+                Smoke <span style={{ color: 'var(--fire-orange)' }}>Hub</span>
               </span>
             </Link>
             <p
@@ -46,7 +46,7 @@ const Footer = () => {
                 marginBottom: '24px',
               }}
             >
-              Unlimited Grills. Unlimited Happiness. Chennai's premier live-grill BBQ buffet
+              Unlimited Grills. Unlimited Happiness. Chennai's premier live-grill Smoke Hub buffet
               experience — where fire meets flavor and every meal becomes a memory.
             </p>
             <div className="d-flex gap-2">
@@ -64,36 +64,9 @@ const Footer = () => {
             </div>
           </Col>
 
-          {/* Quick Links */}
-          <Col lg={2} md={4}>
-            <h6
-              className="text-white mb-4"
-              style={{ fontFamily: 'var(--font-heading)', letterSpacing: '2px', fontSize: '0.8rem' }}
-            >
-              QUICK LINKS
-            </h6>
-            <ul className="list-unstyled">
-              {[
-                { to: '/', label: 'Home' },
-                { to: '/about', label: 'About Us' },
-                { to: '/menu', label: 'Menu' },
-                { to: '/locations', label: 'Locations' },
-                { to: '/offers', label: 'Offers' },
-                { to: '/gallery', label: 'Gallery' },
-                { to: '/corporate', label: 'Corporate' },
-                { to: '/contact', label: 'Contact' },
-              ].map((link) => (
-                <li key={link.to} className="mb-2">
-                  <Link to={link.to} className="footer-link" style={{ fontSize: '0.9rem' }}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Col>
-
           {/* Contact Info */}
-          <Col lg={3} md={4}>
+          {/* Contact Info */}
+          <Col lg={3} md={6}>
             <h6
               className="text-white mb-4"
               style={{ fontFamily: 'var(--font-heading)', letterSpacing: '2px', fontSize: '0.8rem' }}
@@ -138,8 +111,8 @@ const Footer = () => {
                   >
                     Email
                   </span>
-                  <a href="mailto:info@smokebbq.in" style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.9rem' }}>
-                    info@smokebbq.in
+                  <a href="mailto:info@smokehub.in" style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.9rem' }}>
+                    info@smokehub.in
                   </a>
                 </div>
               </li>
@@ -158,8 +131,24 @@ const Footer = () => {
             </ul>
           </Col>
 
+          {/* Branches */}
+          <Col lg={2} md={6}>
+            <h6
+              className="text-white mb-4"
+              style={{ fontFamily: 'var(--font-heading)', letterSpacing: '2px', fontSize: '0.8rem' }}
+            >
+               BRANCHES
+            </h6>
+            {['T Nagar, Chennai', 'Chromepet, Chennai', 'Anna Nagar, Madurai'].map((b) => (
+              <div key={b} className="d-flex align-items-center gap-2 mb-2">
+                <FaMapMarkerAlt style={{ color: 'var(--fire-orange)', fontSize: '0.8rem' }} />
+                <span style={{ color: 'var(--text-gray)', fontSize: '0.88rem' }}>{b}</span>
+              </div>
+            ))}
+          </Col>
+
           {/* Newsletter */}
-          <Col lg={3} md={4}>
+          <Col lg={3} md={6}>
             <h6
               className="text-white mb-4"
               style={{ fontFamily: 'var(--font-heading)', letterSpacing: '2px', fontSize: '0.8rem' }}
@@ -167,9 +156,9 @@ const Footer = () => {
               STAY IN THE LOOP
             </h6>
             <p style={{ color: 'var(--text-gray)', fontSize: '0.88rem', lineHeight: '1.7', marginBottom: '20px' }}>
-              Subscribe for exclusive offers, festive deals, and new branch announcements.
+              Subscribe for exclusive offers and branch announcements.
             </p>
-            <div className="d-flex">
+            <div className="d-flex mb-4">
               <input
                 type="email"
                 className="form-control form-control-dark"
@@ -184,21 +173,6 @@ const Footer = () => {
                 Join
               </button>
             </div>
-
-            <div className="mt-4">
-              <h6
-                className="text-white mb-3"
-                style={{ fontFamily: 'var(--font-heading)', letterSpacing: '2px', fontSize: '0.8rem' }}
-              >
-                BRANCHES
-              </h6>
-              {['T Nagar, Chennai', 'Chromepet, Chennai', 'Madurai'].map((b) => (
-                <div key={b} className="d-flex align-items-center gap-2 mb-2">
-                  <FaMapMarkerAlt style={{ color: 'var(--fire-orange)', fontSize: '0.8rem' }} />
-                  <span style={{ color: 'var(--text-gray)', fontSize: '0.88rem' }}>{b}</span>
-                </div>
-              ))}
-            </div>
           </Col>
         </Row>
 
@@ -208,7 +182,7 @@ const Footer = () => {
           style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
         >
           <p style={{ color: 'var(--text-dim)', fontSize: '0.83rem', margin: 0 }}>
-            &copy; {year} Smoke BBQ. All Rights Reserved. Made with 🔥 in Chennai.
+            &copy; {year} Smoke Hub. All Rights Reserved | Powered by DGbird Media.
           </p>
           <div className="d-flex gap-4">
             <Link to="/contact" className="footer-link" style={{ fontSize: '0.83rem' }}>Privacy Policy</Link>

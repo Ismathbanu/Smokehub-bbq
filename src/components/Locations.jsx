@@ -81,7 +81,7 @@ const Locations = ({ minimal = false }) => {
                 textShadow: '0 4px 20px rgba(0,0,0,0.5)'
               }}
             >
-              Find a <span style={{ fontFamily: 'var(--font-cursive)', color: '#ff2222', textTransform: 'none', fontWeight: 500, fontSize: '1.2em', textShadow: '0 0 25px rgba(255,0,0,0.5)' }}>Smoke BBQ</span>
+              Find a <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Smoke Hub</span>
             </h2>
             <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
             <p style={{ color: '#e0e0e0', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', fontWeight: 500 }}>

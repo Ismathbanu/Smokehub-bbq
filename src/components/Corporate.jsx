@@ -72,7 +72,7 @@ const Corporate = () => {
             className="mt-3"
             style={{ color: 'var(--text-gray)', maxWidth: '600px', margin: '12px auto 0' }}
           >
-            Elevate your corporate dining experience at Smoke BBQ — where great food meets
+            Elevate your corporate dining experience at Smoke Hub — where great food meets
             seamless service for unforgettable team events.
           </p>
         </div>
@@ -133,7 +133,7 @@ const Corporate = () => {
           <Row className="g-5">
             <Col lg={6}>
               <ScrollReveal direction="left" delay={0.2}>
-                <span className="section-eyebrow">Why Smoke BBQ?</span>
+                <span className="section-eyebrow">Why Smoke Hub?</span>
                 <h2
                   className="text-white mb-4"
                   style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem' }}
@@ -321,18 +321,17 @@ const Corporate = () => {
                   onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-5px) scale(1.05)'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(255,107,0,0.6)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = '0 15px 45px rgba(255,107,0,0.4)'; }}
                 >
-                  <FaCalendarCheck className="me-2" /> Book Event
+                  <FaCalendarCheck className="me-2" /> Book Your Event
                 </Link>
                 
                 <a 
                   href="tel:+919876543210" 
-                  className="btn-custom-outline-glow"
                   style={{ 
                     padding: '18px 45px', 
                     fontSize: '1.1rem', 
                     fontWeight: 800, 
                     borderRadius: '50px',
-                    border: '2px solid rgba(255,255,255,0.3)',
+                    background: '#cc0000',
                     color: '#fff',
                     textDecoration: 'none',
                     display: 'flex',
@@ -340,16 +339,17 @@ const Corporate = () => {
                     transition: 'all 0.3s ease',
                     textTransform: 'uppercase',
                     letterSpacing: '1px',
-                    backdropFilter: 'blur(5px)'
+                    boxShadow: '0 15px 45px rgba(200,0,0,0.4)',
+                    border: 'none'
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--fire-orange)'; e.currentTarget.style.color = 'var(--fire-orange)'; e.currentTarget.style.background = 'rgba(255,107,0,0.05)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'transparent'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 20px 60px rgba(200,0,0,0.6)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 15px 45px rgba(200,0,0,0.4)'; }}
                 >
                   <FaPhoneAlt className="me-2" /> Call Sales
                 </a>
                 
                 <a
-                  href="https://wa.me/919876543210?text=Hi%2C%20I'm%20interested%20in%20a%20corporate%20booking%20at%20Smoke%20BBQ"
+                  href="https://wa.me/919876543210?text=Hi%2C%20I'm%20interested%20in%20a%20corporate%20booking%20at%20Smoke%20Hub"
                   target="_blank"
                   rel="noreferrer"
                   style={{ 

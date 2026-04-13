@@ -11,7 +11,7 @@ const branches = [
     tag: 'Flagship Branch',
     address: 'No. 28, Pondy Bazaar, T Nagar, Chennai – 600 017',
     phone: '+91 98765 43210',
-    email: 'tnagar@smokebbq.in',
+    email: 'tnagar@smokehub.in',
     timings: 'All Days: 12:00 PM – 11:30 PM',
     note: 'Valet parking available. Rooftop seating on request.',
     mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.0!2d80.2!3d13.04!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDAyJzI0LjAiTiA4MMKwMTInMDAuMCJF!5e0!3m2!1sen!2sin!4v1',
@@ -23,7 +23,7 @@ const branches = [
     tag: 'Family Dining',
     address: 'No. 5, GST Road, Chromepet, Chennai – 600 044',
     phone: '+91 98765 43211',
-    email: 'chromepet@smokebbq.in',
+    email: 'chromepet@smokehub.in',
     timings: 'All Days: 12:00 PM – 11:30 PM',
     note: 'Multi-level dining. Exclusive family & private rooms.',
     mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d80.14!3d12.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU3JzAwLjAiTiA4MMKwMDgnMjQuMCJF!5e0!3m2!1sen!2sin!4v1',
@@ -35,7 +35,7 @@ const branches = [
     tag: 'Temple City Branch',
     address: 'No. 14, Bypass Road, Anna Nagar, Madurai – 625 020',
     phone: '+91 98765 43212',
-    email: 'madurai@smokebbq.in',
+    email: 'madurai@smokehub.in',
     timings: 'All Days: 12:00 PM – 11:00 PM',
     note: 'Largest seating capacity. Ideal for large gatherings.',
     mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.0!2d78.12!3d9.93!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTUnNDguMCJOIDc4wrAwNyc0OC4wIkU!5e0!3m2!1sen!2sin!4v1',
@@ -60,7 +60,7 @@ const LocationsPage = () => {
             Our <span style={{ color: 'var(--fire-orange)' }}>Locations</span>
           </h1>
           <p className="mt-3" style={{ color: 'var(--text-gray)', maxWidth: '550px', margin: '12px auto 0' }}>
-            Three branches. One legendary BBQ experience. Find the Smoke BBQ nearest to you.
+            Three branches. One legendary BBQ experience. Find the Smoke Hub nearest to you.
           </p>
         </div>
       </div>

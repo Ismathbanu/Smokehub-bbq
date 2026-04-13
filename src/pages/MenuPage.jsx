@@ -41,7 +41,7 @@ const menuData = {
     { title: 'Malpua / Paan Shot', price: '₹169', desc: 'Sweet pancakes and refreshing betel leaf liquid treat.' },
     { title: 'Fruit Custard / Swiss Roll', price: '₹159', desc: 'Creamy vanilla fruit pudding and light cream-filled sponge.' },
     { title: 'Mango Cheese Cake / Brownie', price: '₹189', desc: 'Tropical cheesecake and rich fudgy chocolate squares.' },
-    { title: 'Celebration / Strawberry Pastry', price: '₹179', desc: 'Signature Shbbq cakes and fruity cream pastries.' },
+    { title: 'Celebration / Strawberry Pastry', price: '₹179', desc: 'Signature Smoke Hub cakes and fruity cream pastries.' },
     { title: 'Fruit Jelly / Choco Balls', price: '₹129', desc: 'Sweet gelatin treats and rich chocolate truffles.' },
     { title: 'Artisan Ice Creams & Toppings', price: '₹149', desc: 'Chocolate, Strawberry, Butter Scotch, Vanilla with strands/nuts.' },
   ],
@@ -103,9 +103,26 @@ const MenuPage = () => {
           <span style={{ color: '#ff3333', letterSpacing: '4px', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '16px', fontSize: '1rem' }}>
             The Smokehouse Experience
           </span>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900, textShadow: '0 10px 30px rgba(0,0,0,0.8)', margin: 0 }}>
-            THE GRAND <span style={{ fontFamily: 'var(--font-cursive)', color: '#ff2222', fontWeight: 500, fontSize: '1.2em', textTransform: 'none' }}>Menu</span>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900, textShadow: '0 10px 30px rgba(0,0,0,0.8)', margin: '0 0 40px' }}>
+            THE GRAND <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Menu</span>
           </h1>
+          <Link
+            to="/reservations"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '12px',
+              background: '#cc0000',
+              color: '#fff', textDecoration: 'none',
+              fontFamily: 'var(--font-heading)', fontWeight: 800,
+              fontSize: '0.9rem', letterSpacing: '2px', textTransform: 'uppercase',
+              padding: '18px 48px', borderRadius: '4px',
+              boxShadow: '0 10px 35px rgba(200,0,0,0.4)',
+              transition: 'all 0.3s ease',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 15px 45px rgba(200,0,0,0.6)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 10px 35px rgba(200,0,0,0.4)'; }}
+          >
+            📅 Book Your Table
+          </Link>
         </ScrollReveal>
       </section>
 
@@ -116,7 +133,7 @@ const MenuPage = () => {
             <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: 900, fontSize: '2.5rem' }}>
               The Chef's <span style={{ color: '#ff3333' }}>Collection</span>
             </h2>
-            <p style={{ color: '#aaa', maxWidth: '600px', margin: '0 auto' }}>Curated VIP masterpieces that define the Smoke BBQ experience.</p>
+            <p style={{ color: '#aaa', maxWidth: '600px', margin: '0 auto' }}>Curated VIP masterpieces that define the Smoke Hub experience.</p>
           </div>
 
           <Row className="g-4 justify-content-center">

@@ -2,7 +2,7 @@ import React from 'react';
 import { Container } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaFire, FaCalendarCheck, FaUtensils } from 'react-icons/fa';
+import { FaFire, FaCalendarCheck, FaUtensils, FaArrowRight } from 'react-icons/fa';
 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1708388465114-890ae1a96f20?fm=jpg&q=80&w=4000&auto=format&fit=crop';
 
@@ -49,12 +49,12 @@ const Hero = () => {
           zIndex: 1,
           background: `
             linear-gradient(to bottom,
-              rgba(0,0,0,0.4) 0%,
-              rgba(0,0,0,0.2) 50%,
-              rgba(0,0,0,0.6) 80%,
-              rgba(5,5,5,1) 100%
+              rgba(0,0,0,0.7) 0%,
+              rgba(0,0,0,0.4) 50%,
+              rgba(0,0,0,0.8) 85%,
+              rgba(0,0,0,1) 100%
             ),
-            radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%)
+            radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%)
           `,
         }}
       />
@@ -67,12 +67,10 @@ const Hero = () => {
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse at 50% 70%, rgba(160,0,0,0.15) 0%, transparent 70%)',
+          background: 'radial-gradient(circle at center, rgba(0,0,0,0.6) 0%, transparent 60%)',
           zIndex: 2,
           pointerEvents: 'none',
         }}
-        animate={{ opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       {/* ══════════════════════════════════════
@@ -143,14 +141,10 @@ const Hero = () => {
           style={{ marginBottom: '24px', position: 'relative', zIndex: 6 }}
         >
           <span
+            className="premium-glow-text"
             style={{
-              fontFamily: 'var(--font-cursive)',
               fontSize: 'clamp(2.2rem, 6vw, 4.5rem)',
-              color: '#ff3333', 
-              textShadow: '0 4px 15px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.2)',
               lineHeight: 1,
-              display: 'block',
-              fontWeight: 500
             }}
           >
             Unlimited Happiness.
@@ -162,7 +156,8 @@ const Hero = () => {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.8, delay: 1.1 }}
-          style={{ width: '50px', height: '2.5px', background: '#ff3333', marginBottom: '32px' }}
+          className="premium-glow-line"
+          style={{ width: '100px', marginBottom: '32px' }}
         />
 
         {/* Subtitle */}
@@ -181,7 +176,7 @@ const Hero = () => {
             textShadow: '0 2px 10px rgba(0,0,0,0.8)'
           }}
         >
-          Step into a world of sizzling flavors at Smoke BBQ. From live grills at your
+          Step into a world of sizzling flavors at Smoke Hub. From live grills at your
           table to an indulgent buffet spread, every visit is a feast worth 
           remembering.
         </motion.p>
@@ -191,52 +186,28 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'center' }}
+          style={{ display: 'flex', justifyContent: 'center' }}
         >
-          <Link
-            to="/reservations"
-            style={{ 
-              background: 'rgba(204, 0, 0, 0.85)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              color: '#fff',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              padding: '16px 36px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              textTransform: 'uppercase',
-              letterSpacing: '2px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              border: '1px solid rgba(255,255,255,0.1)',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.3)'
-            }}
-          >
-            <FaCalendarCheck /> Book Your Table
-          </Link>
-
           <Link
             to="/menu"
             style={{ 
-              background: 'rgba(255, 255, 255, 0.1)',
-              backdropFilter: 'blur(15px)',
-              WebkitBackdropFilter: 'blur(15px)',
-              border: '1.5px solid rgba(255,255,255,0.3)',
+              background: '#cc0000',
               color: '#fff',
               fontSize: '0.9rem',
               fontWeight: 800,
-              padding: '16px 36px',
-              borderRadius: '50px',
+              padding: '18px 48px',
+              borderRadius: '2px',
               textDecoration: 'none',
               textTransform: 'uppercase',
               letterSpacing: '2px',
               display: 'flex',
               alignItems: 'center',
-              gap: '10px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.3)'
+              gap: '12px',
+              boxShadow: '0 10px 30px rgba(180,0,0,0.5)',
+              transition: 'all 0.3s ease'
             }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 15px 40px rgba(180,0,0,0.7)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(180,0,0,0.5)'; }}
           >
             <FaUtensils /> Explore Menu
           </Link>

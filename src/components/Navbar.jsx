@@ -32,7 +32,7 @@ const Navigation = () => {
             letterSpacing: '1px',
             lineHeight: 1
           }}>
-            Smoke <span style={{ color: 'var(--fire-orange)' }}>BBQ</span>
+            Smoke <span style={{ color: 'var(--fire-orange)' }}>Hub</span>
           </span>
         </Navbar.Brand>
 

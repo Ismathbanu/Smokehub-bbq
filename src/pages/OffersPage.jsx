@@ -12,7 +12,7 @@ const offers = [
     icon: <FaBirthdayCake size={40} />,
     tag: '🎂 Birthday Special',
     title: 'Birthday Bonanza',
-    desc: 'The birthday person eats absolutely FREE! Gather your crew, celebrate in our lively dining hall, and let Smoke BBQ make your day unforgettable. Complimentary birthday dessert platter and personalized sash included.',
+    desc: 'The birthday person eats absolutely FREE! Gather your crew, celebrate in our lively dining hall, and let Smoke Hub make your day unforgettable. Complimentary birthday dessert platter and personalized sash included.',
     highlight: 'Birthday Person Eats FREE',
     terms: 'Valid ID required. Min 5 guests. Advance booking mandatory.',
     color: 'var(--fire-orange)',
@@ -58,7 +58,7 @@ const offers = [
     icon: <FaGift size={40} />,
     tag: '🎉 Weekend Specials',
     title: 'Weekend Bonanza',
-    desc: 'Weekends at Smoke BBQ come with special live music, extended live grill options, premium starter varieties, and exclusive dessert stations not available on weekdays.',
+    desc: 'Weekends at Smoke Hub come with special live music, extended live grill options, premium starter varieties, and exclusive dessert stations not available on weekdays.',
     highlight: 'Saturdays & Sundays Only',
     terms: 'No additional discount applies. Weekend pricing may differ.',
     color: 'var(--fire-red)',
@@ -79,10 +79,10 @@ const OffersPage = () => {
             className="text-white"
             style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900 }}
           >
-            Exclusive <span style={{ color: 'var(--fire-orange)' }}>Offers</span>
+            Exclusive <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Offers</span>
           </h1>
           <p className="mt-3" style={{ color: 'var(--text-gray)', maxWidth: '600px', margin: '12px auto 0' }}>
-            Celebrate bigger, better, and tastier with exclusive group offers, birthday deals, corporate packages, and festive feasts.
+            Celebrate bigger, better, and tastier with exclusive group offers, birthday deals, corporate packages, and festive feasts at Smoke Hub.
           </p>
         </div>
       </div>
@@ -271,7 +271,7 @@ const OffersPage = () => {
                 Ready to Celebrate?
               </h2>
               <p style={{ color: 'var(--text-gray)', maxWidth: '550px', margin: '0 auto 32px', fontSize: '1rem', lineHeight: 1.7 }}>
-                Book your table now and mention which offer you'd like to avail. Our team will have everything ready for you.
+                Book your table now and mention which offer you'd like to avail. Our team at Smoke Hub will have everything ready for you.
               </p>
               <div className="d-flex flex-wrap gap-3 justify-content-center">
                 <Link to="/reservations" className="btn btn-fire btn-lg">
@@ -281,9 +281,28 @@ const OffersPage = () => {
                   href="https://wa.me/919876543210?text=Hi%2C%20I'm%20interested%20in%20one%20of%20your%20special%20offers!"
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-whatsapp btn-lg"
+                  style={{ 
+                    background: '#25D366',
+                    color: '#fff',
+                    fontFamily: 'var(--font-heading)',
+                    fontWeight: 800,
+                    fontSize: '0.9rem',
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    padding: '12px 32px',
+                    borderRadius: '6px',
+                    transition: 'all 0.3s ease',
+                    boxShadow: '0 8px 25px rgba(37, 211, 102, 0.3)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    border: 'none',
+                    textDecoration: 'none'
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(37, 211, 102, 0.5)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(37, 211, 102, 0.3)'; }}
                 >
-                  <FaWhatsapp className="me-2" /> WhatsApp Enquiry
+                  <FaWhatsapp size={20} /> WhatsApp Enquiry
                 </a>
               </div>
             </div>

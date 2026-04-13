@@ -39,7 +39,7 @@ const About = () => {
               Redefining the <span className="text-gold">BBQ Experience</span>
             </h2>
             <p className="text-gray mb-4" style={{ lineHeight: '1.8' }}>
-              Born from a passion for smoky flavors and culinary excellence, Smoke BBQ elevates the traditional buffet to a high-end dining affair. We believe every meal should be a celebration of taste, crafted with premium ingredients and cooked to perfection on a live grill right at your table.
+              Born from a passion for smoky flavors and culinary excellence, Smoke Hub elevates the traditional buffet to a high-end dining affair. We believe every meal should be a celebration of taste, crafted with premium ingredients and cooked to perfection on a live grill right at your table.
             </p>
             <div className="d-flex align-items-center mb-3">
               <div className="me-3 p-3 rounded-circle" style={{ backgroundColor: 'rgba(179, 0, 0, 0.1)', color: 'var(--primary-red)' }}>

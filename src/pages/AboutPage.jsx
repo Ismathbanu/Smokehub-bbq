@@ -8,7 +8,7 @@ import ScrollReveal from '../components/ScrollReveal';
 const stats = [
   { num: '03', label: 'Prime Locations' },
   { num: '10+', label: 'Years of Excellence' },
-  { num: '50K+', label: 'VIP Guests Served' },
+  { num: '50K+', label: 'Guests Served' },
   { num: '150+', label: 'Signature Dishes' },
 ];
 
@@ -16,7 +16,7 @@ const AboutPage = () => {
   return (
     <div style={{ backgroundColor: '#050505' }}>
       {/* 1. Full Width Floating Ingredients Hero Banner */}
-      <section 
+      <section
         style={{
           position: 'relative',
           minHeight: '75vh',
@@ -31,19 +31,19 @@ const AboutPage = () => {
           borderBottom: '1px solid rgba(255,50,50,0.1)'
         }}
       >
-        <div 
+        <div
           style={{
             position: 'absolute',
             inset: 0,
             background: 'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.4) 100%)',
             pointerEvents: 'none',
             zIndex: 0
-          }} 
+          }}
         />
 
         <Container style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <ScrollReveal direction="down" delay={0.1}>
-            <span 
+            <span
               style={{
                 fontFamily: 'var(--font-heading)',
                 fontSize: 'clamp(1.2rem, 2vw, 1.8rem)',
@@ -70,13 +70,13 @@ const AboutPage = () => {
             >
               Delicious Food
             </h1>
-            
-            <p 
-              style={{ 
-                color: 'rgba(255,255,255,0.9)', 
-                fontSize: '1.15rem', 
-                maxWidth: '700px', 
-                margin: '0 auto', 
+
+            <p
+              style={{
+                color: 'rgba(255,255,255,0.9)',
+                fontSize: '1.15rem',
+                maxWidth: '700px',
+                margin: '0 auto',
                 lineHeight: 1.8,
                 fontWeight: 500,
                 textShadow: '0 2px 10px rgba(0,0,0,0.8)',
@@ -86,7 +86,7 @@ const AboutPage = () => {
                 backdropFilter: 'blur(5px)'
               }}
             >
-              At Smoke BBQ, we bring people together over fire, flavor, and unforgettable dining experiences.
+              At Smoke Hub, we bring people together over fire, flavor, and unforgettable dining experiences.
               With branches in T Nagar, Chromepet, and Madurai, we serve a carefully curated buffet featuring
               live grills, global culinary masterpieces, and indulgent desserts.
             </p>
@@ -95,11 +95,11 @@ const AboutPage = () => {
       </section>
 
       {/* 2. Luxury Stats Bar */}
-      <section 
-        style={{ 
-          background: 'linear-gradient(90deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%)', 
-          padding: '60px 0', 
-          borderBottom: '1px solid rgba(255,50,50,0.2)' 
+      <section
+        style={{
+          background: 'linear-gradient(90deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%)',
+          padding: '60px 0',
+          borderBottom: '1px solid rgba(255,50,50,0.2)'
         }}
       >
         <Container>
@@ -107,26 +107,26 @@ const AboutPage = () => {
             {stats.map((stat, i) => (
               <Col xs={6} md={3} key={i}>
                 <ScrollReveal direction="up" delay={0.1 + i * 0.1}>
-                  <div 
-                    style={{ 
-                      fontSize: '3rem', 
-                      fontWeight: 900, 
-                      color: '#ffffff', 
+                  <div
+                    style={{
+                      fontSize: '3rem',
+                      fontWeight: 900,
+                      color: '#ffffff',
                       fontFamily: 'var(--font-heading)',
                       textShadow: '0 0 20px rgba(255,50,50,0.5)',
-                      lineHeight: 1 
+                      lineHeight: 1
                     }}
                   >
                     {stat.num}
                   </div>
-                  <div 
-                    style={{ 
-                      color: '#ff3333', 
-                      textTransform: 'uppercase', 
-                      fontSize: '0.85rem', 
-                      fontWeight: 800, 
-                      letterSpacing: '2px', 
-                      marginTop: '8px' 
+                  <div
+                    style={{
+                      color: '#ff3333',
+                      textTransform: 'uppercase',
+                      fontSize: '0.85rem',
+                      fontWeight: 800,
+                      letterSpacing: '2px',
+                      marginTop: '8px'
                     }}
                   >
                     {stat.label}
@@ -142,7 +142,7 @@ const AboutPage = () => {
       <section style={{ backgroundColor: '#070707', padding: '120px 0', position: 'relative' }}>
         {/* Subtle background glow */}
         <div style={{ position: 'absolute', top: '10%', right: '5%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(200,0,0,0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
-        
+
         <Container style={{ position: 'relative', zIndex: 1 }}>
           <Row className="align-items-center g-5">
             <Col lg={5}>
@@ -161,9 +161,9 @@ const AboutPage = () => {
                   }}
                 >
                   <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.3)' }} />
-                  
+
                   {/* Luxury Play Button */}
-                  <motion.div 
+                  <motion.div
                     whileHover={{ scale: 1.1 }}
                     className="position-absolute top-50 start-50 translate-middle"
                   >
@@ -192,49 +192,47 @@ const AboutPage = () => {
 
             <Col lg={6} className="offset-lg-1">
               <ScrollReveal direction="right" delay={0.3}>
-                <span 
-                  style={{ 
-                    color: '#ff3333', 
-                    fontWeight: 800, 
-                    letterSpacing: '3px', 
-                    textTransform: 'uppercase', 
-                    fontSize: '0.9rem', 
-                    display: 'block', 
-                    marginBottom: '16px' 
+                <span
+                  style={{
+                    color: '#ff3333',
+                    fontWeight: 800,
+                    letterSpacing: '3px',
+                    textTransform: 'uppercase',
+                    fontSize: '0.9rem',
+                    display: 'block',
+                    marginBottom: '16px'
                   }}
                 >
                   Our Philosophy
                 </span>
-                
+
                 <h2
                   style={{ color: '#ffffff', fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.2, fontWeight: 900, marginBottom: '8px' }}
                 >
                   WHERE GREAT FOOD MEETS
                 </h2>
-                
+
                 <span
+                  className="premium-glow-text"
                   style={{
-                    fontFamily: 'var(--font-cursive)',
-                    color: '#ff3333',
                     fontSize: 'clamp(2.5rem, 5vw, 3.8rem)',
                     display: 'block',
                     marginBottom: '24px',
-                    textShadow: '0 2px 10px rgba(255,0,0,0.2)'
                   }}
                 >
                   Great Moments
                 </span>
-                <div style={{ width: '60px', height: '4px', background: 'linear-gradient(90deg, #ff3333, transparent)', marginBottom: '30px' }} />
+                <div className="premium-glow-line" style={{ width: '60px', marginBottom: '30px' }} />
 
                 <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '20px' }}>
                   Whether it's a casual family gathering, a corporate team outing, or a grand celebration,
-                  Smoke BBQ is perfectly designed to host your special memories. We believe food tastes
+                  Smoke Hub is perfectly designed to host your special memories. We believe food tastes
                   better when shared with the people you love.
                 </p>
-                
+
                 <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '40px' }}>
                   Enjoy our signature skewers sizzling right at your table, followed by a lavish spread
-                  of international and authentic local delicacies. Every visit is a vibrant VIP feast.
+                  of international and authentic local delicacies. Every visit is a vibrant and hearty feast.
                 </p>
 
                 {/* Platinum Features List */}
@@ -267,36 +265,36 @@ const AboutPage = () => {
         <Container>
           <ScrollReveal direction="up" delay={0.1}>
             <div className="text-center mb-5 pb-3">
-              <span 
-                style={{ 
-                  color: '#ff3333', 
-                  fontWeight: 800, 
-                  letterSpacing: '3px', 
-                  textTransform: 'uppercase', 
-                  fontSize: '0.9rem', 
-                  display: 'block', 
-                  marginBottom: '10px' 
+              <span
+                style={{
+                  color: '#ff3333',
+                  fontWeight: 800,
+                  letterSpacing: '3px',
+                  textTransform: 'uppercase',
+                  fontSize: '0.9rem',
+                  display: 'block',
+                  marginBottom: '10px'
                 }}
               >
                 What We Stand For
               </span>
               <h2 style={{ color: '#ffffff', fontSize: '3rem', fontWeight: 900, marginBottom: '20px' }}>
-                Our <span style={{ fontFamily: 'var(--font-cursive)', color: '#ff2222', textTransform: 'none', fontWeight: 500, fontSize: '1.2em' }}>Values</span>
+                Our <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Values</span>
               </h2>
-              <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto' }} />
+              <div className="premium-glow-line" style={{ width: '120px', margin: '0 auto' }} />
             </div>
           </ScrollReveal>
-          
+
           <Row className="g-4 text-center">
             {[
               { img: '/icon_live_grill.png', title: 'Live Grill', desc: 'Every table gets a live elite charcoal grill. Cooking is part of the interactive experience, ensuring food is served searing hot.' },
               { img: '/icon_unlimited_buffet.png', title: 'Unlimited Indulgence', desc: 'Experience no limits. Eat as much as you want, explore every culinary masterpiece, and leave completely satisfied.' },
               { img: '/icon_global_flavors.png', title: 'Global Flavors', desc: 'A meticulously curated buffet spanning authentic local, Asian, Mediterranean, and international 5-star cuisines.' },
-              { img: '/icon_vip_treatment.png', title: 'VIP Treatment', desc: 'From the moment you reserve your table to your final dessert, we ensure every guest feels celebrated and accommodated.' },
+              { img: '/icon_guest_satisfaction_star.png', title: 'Guest Satisfaction', desc: 'We believe true hospitality lies in the heartbeat of the home; every guest is treated like family with a commitment to unmatched service and genuine care.' },
             ].map((val, i) => (
               <Col sm={6} lg={3} key={i}>
                 <ScrollReveal direction="up" delay={0.15 + i * 0.1}>
-                  <motion.div 
+                  <motion.div
                     whileHover={{ y: -10, borderColor: 'rgba(255,50,50,0.4)' }}
                     style={{
                       background: 'linear-gradient(180deg, rgba(20,20,20,0.6) 0%, rgba(10,10,10,0.9) 100%)',
