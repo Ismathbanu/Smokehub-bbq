@@ -1,11 +1,21 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import { motion } from 'framer-motion';
 import {
   FaBirthdayCake, FaUsers, FaBriefcase, FaGlassCheers,
   FaMoon, FaGift, FaCalendarAlt, FaWhatsapp
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
+
+const flyerImages = [
+  { url: '/group_offer_flyer.png', title: '50% OFF Group Deal' },
+  { url: '/big_buffet_offer_flyer.png', title: '50% OFF Big Buffet' },
+  { url: '/madurai_special_offer_flyer.png', title: 'Madurai Born Special' },
+  { url: '/birthday_offer_flyer.png', title: 'March Born Offer' },
+];
+
+const doubledFlyers = [...flyerImages, ...flyerImages];
 
 const offers = [
   {
@@ -51,8 +61,8 @@ const offers = [
     title: 'Early Bird Special',
     desc: 'Beat the crowd and pocket a sweet discount. Dine between 12 PM and 1:30 PM on weekdays to enjoy a flat 10% off on the unlimited buffet. More food, fewer people, better prices.',
     highlight: 'Flat 10% Off',
-    terms: 'Valid Mon–Fri, 12 PM–1:30 PM only.',
     color: 'var(--fire-amber)',
+    terms: 'Valid Mon–Fri, 12 PM–1:30 PM only.',
   },
   {
     icon: <FaGift size={40} />,
@@ -60,14 +70,40 @@ const offers = [
     title: 'Weekend Bonanza',
     desc: 'Weekends at Smoke Hub come with special live music, extended live grill options, premium starter varieties, and exclusive dessert stations not available on weekdays.',
     highlight: 'Saturdays & Sundays Only',
-    terms: 'No additional discount applies. Weekend pricing may differ.',
     color: 'var(--fire-red)',
+    terms: 'No additional discount applies. Weekend pricing may differ.',
   },
 ];
 
 const OffersPage = () => {
+  const trackRef = React.useRef(null);
+  const [paused, setPaused] = React.useState(false);
+  const animRef = React.useRef(null);
+  const speedRef = React.useRef(0.65);
+
+  const animate = React.useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    if (!paused) {
+      el.scrollLeft += speedRef.current;
+      const halfWidth = el.scrollWidth / 2;
+      if (el.scrollLeft >= halfWidth) {
+        el.scrollLeft -= halfWidth;
+      }
+    }
+    animRef.current = requestAnimationFrame(animate);
+  }, [paused]);
+
+  React.useEffect(() => {
+    animRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (animRef.current) cancelAnimationFrame(animRef.current);
+    };
+  }, [animate]);
+
   return (
-    <div style={{ backgroundColor: 'var(--dark-bg)' }}>
+    <div style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Page Hero */}
       <div
         className="page-hero"
@@ -87,6 +123,76 @@ const OffersPage = () => {
         </div>
       </div>
 
+      {/* Horizontal Scrolling Flyer Strip */}
+      <section style={{ padding: '80px 0 40px', background: 'var(--bg-secondary)', overflow: 'hidden' }}>
+        <Container fluid className="px-0">
+          <ScrollReveal direction="up" delay={0.1}>
+            <div className="flyer-strip-wrap" style={{ position: 'relative' }}>
+              
+              {/* Fade Edges */}
+              <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '150px', background: 'linear-gradient(to right, var(--bg-primary), transparent)', zIndex: 5, pointerEvents: 'none' }} />
+              <div style={{ position: 'absolute', top: 0, bottom: 0, right: 0, width: '150px', background: 'linear-gradient(to left, var(--bg-primary), transparent)', zIndex: 5, pointerEvents: 'none' }} />
+
+              <div
+                ref={trackRef}
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                style={{
+                  display: 'flex',
+                  gap: '24px',
+                  overflowX: 'auto',
+                  padding: '20px 40px 40px',
+                  scrollbarWidth: 'none',
+                  msOverflowStyle: 'none',
+                  cursor: 'grab'
+                }}
+                className="flyer-strip-track"
+              >
+                {doubledFlyers.map((item, i) => (
+                  <div key={i} style={{ flex: '0 0 auto' }}>
+                    <motion.div
+                      whileHover={{ y: -10, scale: 1.02 }}
+                      style={{
+                        width: 'clamp(300px, 40vw, 480px)',
+                        aspectRatio: '1/1',
+                        borderRadius: '20px',
+                        overflow: 'hidden',
+                        boxShadow: '0 20px 50px rgba(0,0,0,0.9)',
+                        border: '1px solid var(--border-glow)',
+                        background: 'var(--bg-secondary)',
+                        position: 'relative'
+                      }}
+                    >
+                      <img 
+                        src={item.url} 
+                        alt={item.title} 
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                        draggable={false}
+                      />
+                      <div style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'var(--hero-overlay)',
+                        pointerEvents: 'none'
+                      }} />
+                    </motion.div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </Container>
+
+        <style>{`
+          .flyer-strip-track::-webkit-scrollbar {
+            display: none;
+          }
+          .flyer-strip-track:active {
+            cursor: grabbing;
+          }
+        `}</style>
+      </section>
+
       {/* Offers Grid */}
       <section>
         <Container>
@@ -97,14 +203,14 @@ const OffersPage = () => {
                   <div
                     style={{
                       height: '100%',
-                      background: 'linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(15,15,15,0.9) 100%)',
-                      border: `1px solid rgba(255,255,255,0.1)`,
+                      background: 'var(--bg-secondary)',
+                      border: `1px solid var(--border-glow)`,
                       borderTop: `2px solid ${offer.color}`,
                       borderRadius: '16px',
                       padding: '35px',
                       position: 'relative',
                       overflow: 'hidden',
-                      boxShadow: '0 15px 35px rgba(0,0,0,0.5)',
+                      boxShadow: 'var(--card-shadow)',
                       display: 'flex',
                       flexDirection: 'column',
                       transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
@@ -121,8 +227,9 @@ const OffersPage = () => {
                         right: -50,
                         width: '150px',
                         height: '150px',
-                        background: `radial-gradient(circle, ${offer.color}40 0%, transparent 70%)`,
-                        filter: 'blur(20px)',
+                        background: `radial-gradient(circle, var(--accent-light) 0%, transparent 70%)`,
+                        filter: 'blur(25px)',
+                        opacity: 0.3,
                         pointerEvents: 'none'
                       }}
                     />
@@ -133,7 +240,7 @@ const OffersPage = () => {
                           position: 'absolute',
                           top: '20px',
                           right: '-32px',
-                          background: 'linear-gradient(135deg, #ffaa00, #ff3333)',
+                          background: 'linear-gradient(135deg, var(--accent-color), var(--accent-deep))',
                           color: '#fff',
                           fontSize: '0.7rem',
                           fontWeight: 900,
@@ -141,7 +248,7 @@ const OffersPage = () => {
                           textTransform: 'uppercase',
                           padding: '6px 45px',
                           transform: 'rotate(45deg)',
-                          boxShadow: '0 4px 15px rgba(255,50,50,0.5)'
+                          boxShadow: '0 4px 15px var(--border-glow)'
                         }}
                       >
                         Popular
@@ -155,13 +262,13 @@ const OffersPage = () => {
                             width: '75px',
                             height: '75px',
                             borderRadius: '16px',
-                            background: `linear-gradient(135deg, ${offer.color} , #880000)`,
+                            background: `linear-gradient(135deg, var(--accent-color) , var(--accent-deep))`,
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             color: '#ffffff',
                             flexShrink: 0,
-                            boxShadow: `0 8px 20px ${offer.color}40`,
+                            boxShadow: `0 8px 20px var(--border-glow)`,
                             border: '1px solid rgba(255,255,255,0.2)'
                           }}
                         >
@@ -186,7 +293,7 @@ const OffersPage = () => {
                               fontFamily: 'var(--font-heading)',
                               fontSize: '1.4rem',
                               fontWeight: 900,
-                              color: '#ffffff',
+                              color: 'var(--text-main)',
                               margin: 0,
                               letterSpacing: '0.5px'
                             }}
@@ -196,7 +303,7 @@ const OffersPage = () => {
                         </div>
                       </div>
 
-                      <p style={{ color: '#d0d0d0', fontSize: '1.05rem', lineHeight: 1.7, flex: 1, fontWeight: 400 }}>
+                      <p style={{ color: 'var(--text-sub)', fontSize: '1.05rem', lineHeight: 1.7, flex: 1, fontWeight: 400 }}>
                         {offer.desc}
                       </p>
 
@@ -204,7 +311,7 @@ const OffersPage = () => {
                         style={{
                           marginTop: '24px',
                           paddingTop: '24px',
-                          borderTop: '1px solid rgba(255,255,255,0.08)',
+                          borderTop: '1px solid var(--border-glow)',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '12px'
@@ -212,11 +319,10 @@ const OffersPage = () => {
                       >
                         <span
                           style={{
-                            color: '#ffffff',
+                            color: 'var(--text-main)',
                             fontFamily: 'var(--font-heading)',
                             fontWeight: 900,
                             fontSize: '1.15rem',
-                            textShadow: `0 0 10px ${offer.color}60`
                           }}
                         >
                           {offer.highlight}
@@ -261,13 +367,13 @@ const OffersPage = () => {
             <div
               className="text-center mt-5 p-5"
               style={{
-                background: 'rgba(255,107,0,0.05)',
-                border: '1px solid rgba(255,107,0,0.2)',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-glow)',
                 borderRadius: '12px',
               }}
             >
               <span className="section-eyebrow">Claim Your Deal</span>
-              <h2 className="text-white mb-3" style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem' }}>
+              <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', color: 'var(--text-main)' }} className="mb-3">
                 Ready to Celebrate?
               </h2>
               <p style={{ color: 'var(--text-gray)', maxWidth: '550px', margin: '0 auto 32px', fontSize: '1rem', lineHeight: 1.7 }}>

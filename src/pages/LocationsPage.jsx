@@ -45,7 +45,7 @@ const branches = [
 
 const LocationsPage = () => {
   return (
-    <div style={{ backgroundColor: 'var(--dark-bg)' }}>
+    <div style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Page Hero */}
       <div
         className="page-hero"
@@ -57,7 +57,7 @@ const LocationsPage = () => {
             className="text-white"
             style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900 }}
           >
-            Our <span style={{ color: 'var(--fire-orange)' }}>Locations</span>
+            Our <span style={{ color: 'var(--accent-color)' }}>Locations</span>
           </h1>
           <p className="mt-3" style={{ color: 'var(--text-gray)', maxWidth: '550px', margin: '12px auto 0' }}>
             Three branches. One legendary BBQ experience. Find the Smoke Hub nearest to you.
@@ -73,8 +73,8 @@ const LocationsPage = () => {
               <div
                 className="mb-5 p-0 overflow-hidden"
                 style={{
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,107,0,0.15)',
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-glow)',
                   borderRadius: '12px',
                 }}
               >
@@ -100,48 +100,45 @@ const LocationsPage = () => {
                     <div className="d-flex align-items-center gap-3 mb-3">
                       <span
                         style={{
-                          fontSize: '0.7rem',
-                          fontWeight: 700,
-                          letterSpacing: '2px',
-                          textTransform: 'uppercase',
-                          color: branch.color,
-                          background: `${branch.color}18`,
+                          color: 'var(--accent-color)',
+                          background: 'rgba(0,0,0,0.2)',
                           padding: '5px 14px',
                           borderRadius: '20px',
+                          border: '1px solid var(--border-glow)'
                         }}
                       >
                         {branch.tag}
                       </span>
                     </div>
 
-                    <h2
-                      className="text-white mb-1"
-                      style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem' }}
-                    >
-                      {branch.name}
-                    </h2>
-                    <p style={{ color: branch.color, marginBottom: '24px', fontWeight: 600 }}>{branch.city}</p>
+                      <h2
+                        className="mb-1"
+                        style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', color: 'var(--text-main)' }}
+                      >
+                        {branch.name}
+                      </h2>
+                      <p style={{ color: 'var(--accent-color)', marginBottom: '24px', fontWeight: 600 }}>{branch.city}</p>
 
-                    <div className="d-flex flex-column gap-3 mb-4">
-                      <div className="d-flex align-items-start gap-3">
-                        <FaMapMarkerAlt style={{ color: branch.color, marginTop: '3px', flexShrink: 0 }} />
-                        <span style={{ color: 'var(--text-gray)', fontSize: '0.95rem' }}>{branch.address}</span>
-                      </div>
+                      <div className="d-flex flex-column gap-3 mb-4">
+                        <div className="d-flex align-items-start gap-3">
+                          <FaMapMarkerAlt style={{ color: 'var(--accent-color)', marginTop: '3px', flexShrink: 0 }} />
+                          <span style={{ color: 'var(--text-sub)', fontSize: '0.95rem' }}>{branch.address}</span>
+                        </div>
+                        <div className="d-flex align-items-center gap-3">
+                          <FaPhoneAlt style={{ color: 'var(--accent-color)', flexShrink: 0 }} />
+                          <a href={`tel:${branch.phone}`} style={{ color: 'var(--text-sub)', textDecoration: 'none', fontSize: '0.95rem' }}>
+                            {branch.phone}
+                          </a>
+                        </div>
+                        <div className="d-flex align-items-center gap-3">
+                          <FaEnvelope style={{ color: 'var(--accent-color)', flexShrink: 0 }} />
+                          <a href={`mailto:${branch.email}`} style={{ color: 'var(--text-sub)', textDecoration: 'none', fontSize: '0.95rem' }}>
+                            {branch.email}
+                          </a>
+                        </div>
                       <div className="d-flex align-items-center gap-3">
-                        <FaPhoneAlt style={{ color: branch.color, flexShrink: 0 }} />
-                        <a href={`tel:${branch.phone}`} style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.95rem' }}>
-                          {branch.phone}
-                        </a>
-                      </div>
-                      <div className="d-flex align-items-center gap-3">
-                        <FaEnvelope style={{ color: branch.color, flexShrink: 0 }} />
-                        <a href={`mailto:${branch.email}`} style={{ color: 'var(--text-gray)', textDecoration: 'none', fontSize: '0.95rem' }}>
-                          {branch.email}
-                        </a>
-                      </div>
-                      <div className="d-flex align-items-center gap-3">
-                        <FaClock style={{ color: branch.color, flexShrink: 0 }} />
-                        <span style={{ color: 'var(--text-gray)', fontSize: '0.95rem' }}>{branch.timings}</span>
+                        <FaClock style={{ color: 'var(--accent-color)', flexShrink: 0 }} />
+                        <span style={{ color: 'var(--text-sub)', fontSize: '0.95rem' }}>{branch.timings}</span>
                       </div>
                     </div>
 
@@ -152,7 +149,7 @@ const LocationsPage = () => {
                         fontStyle: 'italic',
                         marginBottom: '28px',
                         paddingLeft: '28px',
-                        borderLeft: `2px solid ${branch.color}55`,
+                        borderLeft: `2px solid var(--border-glow)`,
                       }}
                     >
                       {branch.note}
@@ -161,9 +158,8 @@ const LocationsPage = () => {
                     <div className="d-flex gap-3 flex-wrap mt-2">
                       <Link 
                         to="/reservations" 
+                        className="btn-fire"
                         style={{
-                          background: 'linear-gradient(135deg, #ff2222, #b30000)',
-                          color: '#fff',
                           textDecoration: 'none',
                           fontFamily: 'var(--font-heading)',
                           fontWeight: 800,
@@ -173,13 +169,10 @@ const LocationsPage = () => {
                           padding: '12px 28px',
                           borderRadius: '6px',
                           transition: 'all 0.3s ease',
-                          boxShadow: '0 8px 25px rgba(200,0,0,0.4)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px'
                         }}
-                        onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(200,0,0,0.6)'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(200,0,0,0.4)'; }}
                       >
                         <span style={{ fontSize: '1.2rem' }}>📅</span> Book Table
                       </Link>
@@ -214,8 +207,8 @@ const LocationsPage = () => {
                       <a 
                         href={`tel:${branch.phone}`} 
                         style={{
-                          background: 'rgba(20,20,20,0.6)',
-                          color: '#fff',
+                          background: 'var(--bg-primary)',
+                          color: 'var(--text-main)',
                           textDecoration: 'none',
                           fontFamily: 'var(--font-heading)',
                           fontWeight: 800,
@@ -224,17 +217,17 @@ const LocationsPage = () => {
                           textTransform: 'uppercase',
                           padding: '12px 24px',
                           borderRadius: '6px',
-                          border: '2px solid rgba(255,50,50,0.7)',
+                          border: '2px solid var(--border-glow)',
                           transition: 'all 0.3s ease',
                           backdropFilter: 'blur(5px)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px'
                         }}
-                        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,50,50,0.1)'; e.currentTarget.style.transform = 'translateY(-3px)'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(20,20,20,0.6)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(0,0,0,0.1)'; e.currentTarget.style.transform = 'translateY(-3px)'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--bg-primary)'; e.currentTarget.style.transform = 'translateY(0)'; }}
                       >
-                        <FaPhoneAlt size={16} style={{ color: '#ff3333' }} /> Call
+                        <FaPhoneAlt size={16} style={{ color: 'var(--accent-color)' }} /> Call
                       </a>
                     </div>
                   </Col>

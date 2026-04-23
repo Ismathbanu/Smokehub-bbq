@@ -9,8 +9,8 @@ const locationsData = [
   {
     name: 'T Nagar',
     city: 'Chennai',
-    address: 'No. 28, Pondy Bazaar, T Nagar, Chennai – 600 017',
-    phone: '+91 98765 43210',
+    address: 'No. 28, Pondy Bazaar, T Nagar, Chennai - 600 017',
+    phone: '044 4631 0909',
     timings: '12:00 PM – 11:30 PM (All Days)',
     tag: 'Flagship Restaurant',
     bgImage: '/branch_tnagar.png',
@@ -18,8 +18,8 @@ const locationsData = [
   {
     name: 'Chromepet',
     city: 'Chennai',
-    address: 'No. 5, GST Road, Chromepet, Chennai – 600 044',
-    phone: '+91 98765 43211',
+    address: 'No. 5, GST Road, Chromepet, Chennai - 600 044',
+    phone: '044 4631 0909',
     timings: '12:00 PM – 11:30 PM (All Days)',
     tag: 'Family Dining',
     bgImage: '/branch_chromepet.png',
@@ -27,8 +27,8 @@ const locationsData = [
   {
     name: 'Madurai',
     city: 'Madurai',
-    address: 'No. 14, Bypass Road, Anna Nagar, Madurai – 625 020',
-    phone: '+91 98765 43212',
+    address: 'No. 14, Bypass Road, Anna Nagar, Madurai - 625 020',
+    phone: '044 4631 0909',
     timings: '12:00 PM – 11:00 PM (All Days)',
     tag: 'Temple City Elite',
     bgImage: '/branch_madurai.png',
@@ -37,7 +37,7 @@ const locationsData = [
 
 const Locations = ({ minimal = false }) => {
   return (
-    <section id="locations" style={{ padding: minimal ? '80px 0' : '100px 0', backgroundColor: '#090909', position: 'relative' }}>
+    <section id="locations" style={{ padding: minimal ? '80px 0' : '100px 0', backgroundColor: 'var(--bg-primary)', position: 'relative' }}>
       
       {/* Ambient glowing orb - made noticeably brighter */}
       <div
@@ -63,7 +63,7 @@ const Locations = ({ minimal = false }) => {
                 fontWeight: 800,
                 letterSpacing: '3px',
                 textTransform: 'uppercase',
-                color: '#ff3333',
+                color: 'var(--accent-color)',
                 display: 'block',
                 marginBottom: '10px'
               }}
@@ -74,17 +74,17 @@ const Locations = ({ minimal = false }) => {
               style={{
                 fontSize: 'clamp(2.6rem, 4vw, 4.2rem)',
                 fontWeight: 900,
-                color: '#ffffff',
+                color: 'var(--text-main)',
                 lineHeight: 1.1,
                 marginBottom: '20px',
                 letterSpacing: '-1px',
-                textShadow: '0 4px 20px rgba(0,0,0,0.5)'
+                textShadow: 'none'
               }}
             >
               Find a <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Smoke Hub</span>
             </h2>
-            <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
-            <p style={{ color: '#e0e0e0', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', fontWeight: 500 }}>
+            <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, var(--accent-color), transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
+            <p style={{ color: 'var(--text-sub)', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', fontWeight: 500 }}>
               Three iconic locations. One legendary grilling experience.
               Choose your nearest branch and let the feast begin.
             </p>
@@ -135,7 +135,7 @@ const Locations = ({ minimal = false }) => {
                     style={{
                       position: 'absolute',
                       top: '25%', left: 0, right: 0, height: '30%',
-                      background: 'linear-gradient(to bottom, transparent, rgba(15,15,15,1))',
+                      background: 'linear-gradient(to bottom, transparent, var(--bg-primary))',
                       zIndex: 1
                     }}
                   />
@@ -161,38 +161,38 @@ const Locations = ({ minimal = false }) => {
                   </div>
 
                   {/* Clean Content Panel - Opaque so text is perfectly readable */}
-                  <div style={{ position: 'relative', zIndex: 2, background: 'rgba(15,15,15,1)', padding: '25px', borderTop: '2px solid rgba(255,0,0,0.2)' }}>
-                    <h3 style={{ color: '#ffffff', fontFamily: 'var(--font-heading)', fontSize: '2.1rem', fontWeight: 900, marginBottom: '6px', textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}>
+                  <div style={{ position: 'relative', zIndex: 2, background: 'var(--bg-secondary)', padding: '25px', borderTop: '2px solid var(--border-glow)' }}>
+                    <h3 style={{ color: 'var(--text-main)', fontFamily: 'var(--font-heading)', fontSize: '2.1rem', fontWeight: 900, marginBottom: '6px' }}>
                       {loc.name}
                     </h3>
-                    <p style={{ color: '#ff4444', fontSize: '0.9rem', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '24px' }}>
+                    <p style={{ color: 'var(--accent-color)', fontSize: '0.9rem', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '24px' }}>
                       {loc.city}
                     </p>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '30px' }}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                        <div style={{ padding: '8px', background: 'rgba(255,50,50,0.18)', borderRadius: '8px', color: '#ff4444', marginTop: '-4px' }}>
+                        <div style={{ padding: '8px', background: 'rgba(var(--accent-color-rgb), 0.15)', borderRadius: '8px', color: 'var(--accent-color)', marginTop: '-4px' }}>
                           <FaMapMarkerAlt size={16} />
                         </div>
-                        <span style={{ color: '#f5f5f5', fontSize: '0.95rem', lineHeight: 1.5, fontWeight: 500 }}>
+                        <span style={{ color: 'var(--text-sub)', fontSize: '0.95rem', lineHeight: 1.5, fontWeight: 500 }}>
                           {loc.address}
                         </span>
                       </div>
                       
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                        <div style={{ padding: '8px', background: 'rgba(255,50,50,0.18)', borderRadius: '8px', color: '#ff4444' }}>
+                        <div style={{ padding: '8px', background: 'rgba(var(--accent-color-rgb), 0.15)', borderRadius: '8px', color: 'var(--accent-color)' }}>
                           <FaPhoneAlt size={16} />
                         </div>
-                        <span style={{ color: '#f5f5f5', fontSize: '0.95rem', fontWeight: 500 }}>
+                        <span style={{ color: 'var(--text-main)', fontSize: '0.95rem', fontWeight: 500 }}>
                           {loc.phone}
                         </span>
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                        <div style={{ padding: '8px', background: 'rgba(255,50,50,0.18)', borderRadius: '8px', color: '#ff4444' }}>
+                        <div style={{ padding: '8px', background: 'rgba(var(--accent-color-rgb), 0.15)', borderRadius: '8px', color: 'var(--accent-color)' }}>
                           <FaClock size={16} />
                         </div>
-                        <span style={{ color: '#f5f5f5', fontSize: '0.95rem', fontWeight: 500 }}>
+                        <span style={{ color: 'var(--text-main)', fontSize: '0.95rem', fontWeight: 500 }}>
                           {loc.timings}
                         </span>
                       </div>
@@ -205,7 +205,7 @@ const Locations = ({ minimal = false }) => {
                           style={{
                             flex: 1,
                             textAlign: 'center',
-                            background: 'linear-gradient(135deg, #ff2222, #cc0000)',
+                            background: 'var(--accent-color)',
                             color: '#fff',
                             textDecoration: 'none',
                             fontFamily: 'var(--font-heading)',
@@ -262,7 +262,7 @@ const Locations = ({ minimal = false }) => {
                            hover: { x: 5 }
                          }}
                       >
-                         <Link to="/contact" style={{ color: '#ff4444', fontSize: '0.95rem', textDecoration: 'none', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                         <Link to="/contact" style={{ color: 'var(--accent-color)', fontSize: '0.95rem', textDecoration: 'none', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '8px' }}>
                            Get Directions <FaDirections />
                          </Link>
                       </motion.div>
@@ -281,9 +281,9 @@ const Locations = ({ minimal = false }) => {
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      background: 'linear-gradient(90deg, #ff2222, #cc0000)',
+                      background: 'var(--accent-color)',
                       zIndex: 3,
-                      boxShadow: '0 -4px 15px rgba(255,0,0,0.5)'
+                      boxShadow: '0 -4px 15px rgba(var(--accent-color-rgb), 0.5)'
                     }}
                   />
                 </motion.div>

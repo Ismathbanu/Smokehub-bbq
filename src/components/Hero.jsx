@@ -17,7 +17,7 @@ const Hero = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#000'
+        backgroundColor: 'var(--bg-primary)'
       }}
     >
 
@@ -47,15 +47,7 @@ const Hero = () => {
           position: 'absolute',
           inset: 0,
           zIndex: 1,
-          background: `
-            linear-gradient(to bottom,
-              rgba(0,0,0,0.7) 0%,
-              rgba(0,0,0,0.4) 50%,
-              rgba(0,0,0,0.8) 85%,
-              rgba(0,0,0,1) 100%
-            ),
-            radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%)
-          `,
+          background: 'var(--hero-overlay)',
         }}
       />
 
@@ -67,7 +59,7 @@ const Hero = () => {
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(circle at center, rgba(0,0,0,0.6) 0%, transparent 60%)',
+          background: 'radial-gradient(circle at center, var(--bg-overlay) 0%, transparent 80%)',
           zIndex: 2,
           pointerEvents: 'none',
         }}
@@ -97,7 +89,7 @@ const Hero = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '12px',
-              background: 'rgba(100,20,0,0.6)', 
+              background: 'var(--bg-overlay)', 
               borderRadius: '50px',
               padding: '10px 30px',
               fontFamily: 'var(--font-heading)',
@@ -105,13 +97,14 @@ const Hero = () => {
               fontWeight: 800,
               letterSpacing: '3px',
               textTransform: 'uppercase',
-              color: '#fff',
+              color: 'var(--text-main)',
+              border: '1px solid var(--border-glow)',
               marginBottom: '32px',
             }}
           >
-            <FaFire style={{ color: '#ff4444' }} />
+            <FaFire style={{ color: 'var(--accent-color)' }} />
             Chennai's Finest BBQ Experience
-            <FaFire style={{ color: '#ff4444' }} />
+            <FaFire style={{ color: 'var(--accent-color)' }} />
           </span>
         </motion.div>
 
@@ -125,8 +118,8 @@ const Hero = () => {
             fontWeight: 900,
             lineHeight: 1.1,
             marginBottom: '10px',
-            color: '#ffffff',
-            textShadow: '0 8px 30px rgba(0,0,0,0.9)',
+            color: 'var(--text-main)',
+            textShadow: 'var(--shadow-text)',
             letterSpacing: '1px',
             textTransform: 'uppercase'
           }}
@@ -168,12 +161,12 @@ const Hero = () => {
           style={{
             fontSize: 'clamp(1rem, 1.2vw, 1.1rem)',
             maxWidth: '650px',
-            color: '#ffffff',
+            color: 'var(--text-sub)',
             lineHeight: 1.7,
             marginBottom: '48px',
             fontWeight: 400,
             opacity: 0.95,
-            textShadow: '0 2px 10px rgba(0,0,0,0.8)'
+            textShadow: 'none'
           }}
         >
           Step into a world of sizzling flavors at Smoke Hub. From live grills at your
@@ -190,9 +183,8 @@ const Hero = () => {
         >
           <Link
             to="/menu"
+            className="btn-fire"
             style={{ 
-              background: '#cc0000',
-              color: '#fff',
               fontSize: '0.9rem',
               fontWeight: 800,
               padding: '18px 48px',
@@ -203,11 +195,8 @@ const Hero = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '12px',
-              boxShadow: '0 10px 30px rgba(180,0,0,0.5)',
               transition: 'all 0.3s ease'
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 15px 40px rgba(180,0,0,0.7)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(180,0,0,0.5)'; }}
           >
             <FaUtensils /> Explore Menu
           </Link>

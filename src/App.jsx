@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navbar';
 import Footer from './components/Footer';
+import ThemeSwitcher from './components/ThemeSwitcher';
 
 // Pages
 import Home from './pages/Home';
@@ -23,24 +24,29 @@ const ScrollToTop = () => {
 };
 
 function App() {
+  const [theme, setTheme] = React.useState('theme-light');
+
   return (
     <Router>
-      <ScrollToTop />
-      <Navigation />
-      <div className="page-container">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/menu" element={<MenuPage />} />
-          <Route path="/locations" element={<LocationsPage />} />
-          <Route path="/offers" element={<OffersPage />} />
-          <Route path="/corporate" element={<CorporatePage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/reservations" element={<ReservationsPage />} />
-        </Routes>
+      <div className={theme}>
+        <ScrollToTop />
+        <Navigation />
+        <div className="page-container">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/locations" element={<LocationsPage />} />
+            <Route path="/offers" element={<OffersPage />} />
+            <Route path="/corporate" element={<CorporatePage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/reservations" element={<ReservationsPage />} />
+          </Routes>
+        </div>
+        <Footer />
+        <ThemeSwitcher currentTheme={theme} setTheme={setTheme} />
       </div>
-      <Footer />
     </Router>
   );
 }

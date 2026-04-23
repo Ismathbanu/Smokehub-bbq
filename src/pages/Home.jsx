@@ -31,12 +31,12 @@ const fadeRight = {
 
 const Home = () => {
   const features = [
-    { icon: <FaFire />, label: 'Live Charcoal Grill', color: '#cc0000' },
-    { icon: <FaUtensils />, label: 'Unlimited Buffet', color: '#aa0000' },
-    { icon: <FaLeaf />, label: 'Veg & Non-Veg', color: '#cc0000' },
-    { icon: <FaGlassCheers />, label: 'Family & Corporate', color: '#aa0000' },
-    { icon: <FaAward />, label: '50,000+ Happy Guests', color: '#cc0000' },
-    { icon: <FaStar />, label: '4.9 ★ Rated', color: '#aa0000' },
+    { icon: <FaFire />, label: 'Live Charcoal Grill', color: 'var(--accent-color)' },
+    { icon: <FaUtensils />, label: 'Unlimited Buffet', color: 'var(--accent-color)' },
+    { icon: <FaLeaf />, label: 'Veg & Non-Veg', color: 'var(--accent-color)' },
+    { icon: <FaGlassCheers />, label: 'Family & Corporate', color: 'var(--accent-color)' },
+    { icon: <FaAward />, label: '50,000+ Happy Guests', color: 'var(--accent-color)' },
+    { icon: <FaStar />, label: '4.9 ★ Rated', color: 'var(--accent-color)' },
   ];
 
   return (
@@ -48,7 +48,7 @@ const Home = () => {
       <section
         style={{
           padding: '0',
-          background: '#060606',
+          background: 'var(--bg-secondary)',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -59,7 +59,7 @@ const Home = () => {
             position: 'absolute',
             top: '-20%', left: '-10%',
             width: '60%', height: '140%',
-            background: 'radial-gradient(ellipse, rgba(150,0,0,0.12) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse, var(--border-glow) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -68,7 +68,7 @@ const Home = () => {
             position: 'absolute',
             top: '20%', right: '-15%',
             width: '55%', height: '100%',
-            background: 'radial-gradient(ellipse, rgba(120,0,0,0.08) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse, var(--border-glow) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -95,7 +95,7 @@ const Home = () => {
                   {/* Dark scrim */}
                   <div style={{
                     position: 'absolute', inset: 0,
-                    background: 'linear-gradient(to right, rgba(6,6,6,0) 40%, rgba(6,6,6,0.92) 100%), linear-gradient(to top, rgba(6,6,6,0.7) 0%, transparent 40%)',
+                    background: 'var(--hero-overlay)',
                   }} />
                 </div>
 
@@ -107,12 +107,12 @@ const Home = () => {
                   transition={{ delay: 0.5, duration: 0.8, ease: 'easeOut' }}
                   style={{
                     position: 'absolute', bottom: '40px', left: '24px',
-                    background: 'rgba(10,10,10,0.88)',
+                    background: 'var(--bg-secondary)',
                     backdropFilter: 'blur(16px)',
-                    border: '1px solid rgba(200,0,0,0.4)',
+                    border: '1px solid var(--border-glow)',
                     borderRadius: '8px',
                     padding: '16px 20px',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.7), 0 0 20px rgba(180,0,0,0.2)',
+                    boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
                     zIndex: 2,
                   }}
                 >
@@ -123,8 +123,8 @@ const Home = () => {
                       style={{ fontSize: '1.6rem' }}
                     >🔥</motion.span>
                     <div>
-                      <div style={{ color: '#fff', fontFamily: 'var(--font-heading)', fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px' }}>LIVE GRILL</div>
-                      <div style={{ color: 'rgba(200,200,200,0.7)', fontSize: '0.72rem', letterSpacing: '1px' }}>At your table, every time</div>
+                      <div style={{ color: 'var(--text-main)', fontFamily: 'var(--font-heading)', fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px' }}>LIVE GRILL</div>
+                      <div style={{ color: 'var(--text-sub)', fontSize: '0.72rem', letterSpacing: '1px' }}>At your table, every time</div>
                     </div>
                   </div>
                 </motion.div>
@@ -135,12 +135,12 @@ const Home = () => {
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                   style={{
                     position: 'absolute', top: '32px', right: '40px',
-                    background: 'linear-gradient(135deg, #cc0000, #660000)',
+                    background: 'linear-gradient(135deg, var(--accent-color), var(--accent-deep))',
                     borderRadius: '50%',
                     width: '90px', height: '90px',
                     display: 'flex', flexDirection: 'column',
                     alignItems: 'center', justifyContent: 'center',
-                    boxShadow: '0 0 25px rgba(200,0,0,0.5)',
+                    boxShadow: '0 0 25px var(--border-glow)',
                     zIndex: 2,
                   }}
                 >
@@ -159,13 +159,13 @@ const Home = () => {
                     width: '200px', height: '200px',
                     overflow: 'hidden',
                     borderRadius: '8px',
-                    border: '3px solid #111',
-                    boxShadow: '0 16px 40px rgba(0,0,0,0.8)',
+                    border: '3px solid var(--bg-secondary)',
+                    boxShadow: '0 16px 40px rgba(0,0,0,0.1)',
                     zIndex: 3,
                   }}
                 >
                   <img src="/hd_kebab_plate.png" alt="HD Kebab Plate" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.15)' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'var(--bg-overlay)' }} />
                 </motion.div>
               </motion.div>
             </Col>
@@ -186,7 +186,7 @@ const Home = () => {
                   style={{
                     fontSize: 'clamp(2.2rem, 3.8vw, 3.6rem)',
                     fontWeight: 900, lineHeight: 1.1,
-                    color: '#ffffff',
+                    color: 'var(--text-main)',
                     marginBottom: '8px',
                     letterSpacing: '-0.5px',
                   }}
@@ -224,7 +224,7 @@ const Home = () => {
                 {/* Description */}
                 <motion.p
                   variants={fadeUp}
-                  style={{ color: 'rgba(195,195,195,0.9)', fontSize: '1.05rem', lineHeight: 1.9, marginBottom: '16px' }}
+                  style={{ color: 'var(--text-sub)', fontSize: '1.05rem', lineHeight: 1.9, marginBottom: '16px' }}
                 >
                   At Smoke Hub, we bring people together over fire, flavor, and unforgettable
                   dining experiences. With branches in T Nagar, Chromepet, and Madurai, we serve
@@ -232,7 +232,7 @@ const Home = () => {
                 </motion.p>
                 <motion.p
                   variants={fadeUp}
-                  style={{ color: 'rgba(180,180,180,0.8)', fontSize: '1rem', lineHeight: 1.85, marginBottom: '40px' }}
+                  style={{ color: 'var(--text-sub)', fontSize: '1rem', lineHeight: 1.85, marginBottom: '40px' }}
                 >
                   Whether it's a family gathering, a corporate celebration, or just a craving
                   you can't ignore — Smoke Hub is where great food meets great moments.
@@ -255,21 +255,21 @@ const Home = () => {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.1 + i * 0.1, duration: 0.5, ease: 'easeOut' }}
-                      whileHover={{ scale: 1.04, borderColor: '#cc0000', background: 'rgba(180,0,0,0.1)' }}
+                      whileHover={{ scale: 1.04, borderColor: 'var(--accent-color)', background: 'var(--bg-overlay)' }}
                       style={{
-                        background: 'rgba(255,255,255,0.03)',
-                        border: '1px solid rgba(200,0,0,0.2)',
+                        background: 'var(--bg-primary)',
+                        border: '1px solid var(--border-glow)',
                         borderRadius: '6px',
                         padding: '14px 12px',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '8px',
+                        gap: '10px',
                         cursor: 'default',
                         transition: 'all 0.3s ease',
                       }}
                     >
                       <span style={{ color: f.color, fontSize: '0.95rem', flexShrink: 0 }}>{f.icon}</span>
-                      <span style={{ color: '#e0e0e0', fontFamily: 'var(--font-heading)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', lineHeight: 1.3 }}>
+                      <span style={{ color: 'var(--text-main)', fontFamily: 'var(--font-heading)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', lineHeight: 1.3 }}>
                         {f.label}
                       </span>
                     </motion.div>
@@ -280,18 +280,14 @@ const Home = () => {
                 <motion.div variants={fadeUp} style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
                   <Link
                     to="/about"
+                    className="btn-fire"
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: '12px',
-                      background: '#cc0000',
-                      color: '#fff', textDecoration: 'none',
+                      textDecoration: 'none',
                       fontFamily: 'var(--font-heading)', fontWeight: 800,
                       fontSize: '0.85rem', letterSpacing: '2px', textTransform: 'uppercase',
                       padding: '16px 40px', borderRadius: '2px',
-                      boxShadow: '0 8px 25px rgba(180,0,0,0.4)',
-                      transition: 'all 0.3s ease',
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 12px 35px rgba(180,0,0,0.6)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(180,0,0,0.4)'; }}
                   >
                     About Us <FaArrowRight size={14} />
                   </Link>
@@ -300,15 +296,15 @@ const Home = () => {
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: '12px',
                       background: 'transparent',
-                      color: '#ddd', textDecoration: 'none',
+                      color: 'var(--text-sub)', textDecoration: 'none',
                       fontFamily: 'var(--font-heading)', fontWeight: 700,
                       fontSize: '0.85rem', letterSpacing: '2px', textTransform: 'uppercase',
                       padding: '15px 40px', borderRadius: '2px',
-                      border: '1.5px solid rgba(255,50,50,0.4)',
+                      border: '1.5px solid var(--border-glow)',
                       transition: 'all 0.3s ease',
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = '#cc0000'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.background = 'rgba(204,0,0,0.1)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,50,50,0.4)'; e.currentTarget.style.color = '#ddd'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-color)'; e.currentTarget.style.color = 'var(--text-main)'; e.currentTarget.style.background = 'rgba(var(--accent-color-rgb), 0.1)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-glow)'; e.currentTarget.style.color = 'var(--text-sub)'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'translateY(0)'; }}
                   >
                     Book Your Table
                   </Link>
@@ -323,7 +319,7 @@ const Home = () => {
       <Locations minimal />
 
       {/* 4. Signature Dishes - Luxury 5-Star Presentation */}
-      <section style={{ backgroundColor: '#060606', padding: '100px 0', position: 'relative' }}>
+      <section style={{ backgroundColor: 'var(--bg-primary)', padding: '100px 0', position: 'relative' }}>
         <Container>
           <ScrollReveal direction="up" delay={0.1}>
             <div className="text-center mb-5">
@@ -334,7 +330,7 @@ const Home = () => {
                   fontWeight: 800,
                   letterSpacing: '3px',
                   textTransform: 'uppercase',
-                  color: '#ff3333',
+                  color: 'var(--accent-color)',
                   display: 'block',
                   marginBottom: '10px'
                 }}
@@ -345,7 +341,7 @@ const Home = () => {
                 style={{
                   fontSize: 'clamp(2.4rem, 4vw, 3.8rem)',
                   fontWeight: 900,
-                  color: '#ffffff',
+                  color: 'var(--text-main)',
                   lineHeight: 1.1,
                   marginBottom: '20px',
                   letterSpacing: '-1px'
@@ -360,7 +356,7 @@ const Home = () => {
                 className="premium-glow-line"
                 style={{ margin: '0 auto 24px' }}
               />
-              <p style={{ color: 'rgba(220,220,220,0.85)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto', fontWeight: 500 }}>
+              <p style={{ color: 'var(--text-sub)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto', fontWeight: 500 }}>
                 Experience 5-star quality straight from the grill. Our menu is carefully crafted by expert chefs to deliver unforgettable flavors, ranging from fiery live marinades to delicate sweet glazes.
               </p>
             </div>
@@ -403,7 +399,7 @@ const Home = () => {
                       height: '360px',
                       borderRadius: '8px',
                       overflow: 'hidden',
-                      boxShadow: '0 15px 40px rgba(0,0,0,0.8)',
+                      boxShadow: '0 15px 40px rgba(0,0,0,0.1)',
                     }}
                   >
                     {/* Background Image */}
@@ -428,12 +424,12 @@ const Home = () => {
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        background: 'linear-gradient(to bottom, rgba(5,5,5,0.1) 0%, rgba(5,5,5,0.6) 50%, rgba(10,0,0,0.95) 100%)',
+                        background: 'var(--hero-overlay)',
                         zIndex: 1,
                       }}
                     />
 
-                    {/* Deep red flash on hover */}
+                    {/* Deep accent flash on hover */}
                     <motion.div
                       variants={{
                         rest: { opacity: 0 },
@@ -443,13 +439,14 @@ const Home = () => {
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        background: 'linear-gradient(to top, rgba(200,0,0,0.4) 0%, transparent 60%)',
+                        background: 'linear-gradient(to top, var(--border-glow) 0%, transparent 60%)',
                         zIndex: 1,
                       }}
                     />
 
                     {/* Content */}
                     <div
+                      className="signature-card-content"
                       style={{
                         position: 'absolute',
                         bottom: 0,
@@ -470,8 +467,8 @@ const Home = () => {
                         transition={{ duration: 0.4, ease: 'easeOut' }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '8px' }}>
-                          <span style={{ color: '#ff3333', fontFamily: 'var(--font-cursive)', fontSize: '2rem', lineHeight: 1 }}>{dish.id}</span>
-                          <h4 style={{ color: '#ffffff', fontFamily: 'var(--font-heading)', fontSize: '1.6rem', fontWeight: 800, margin: 0, letterSpacing: '0.5px' }}>
+                          <span style={{ color: 'var(--accent-color)', fontFamily: 'var(--font-cursive)', fontSize: '2rem', lineHeight: 1 }}>{dish.id}</span>
+                          <h4 style={{ color: 'var(--text-main)', fontFamily: 'var(--font-heading)', fontSize: '1.6rem', fontWeight: 800, margin: 0, letterSpacing: '0.5px' }}>
                             {dish.title}
                           </h4>
                         </div>
@@ -480,7 +477,7 @@ const Home = () => {
                             rest: { opacity: 0.7 },
                             hover: { opacity: 1 }
                           }}
-                          style={{ color: '#e0e0e0', fontSize: '1.05rem', lineHeight: 1.6, margin: 0, fontWeight: 500 }}
+                          style={{ color: 'var(--text-sub)', fontSize: '1.05rem', lineHeight: 1.6, margin: 0, fontWeight: 500 }}
                         >
                           {dish.desc}
                         </motion.p>
@@ -500,7 +497,7 @@ const Home = () => {
                         left: 0,
                         right: 0,
                         height: '3px',
-                        background: 'linear-gradient(90deg, #ff2222, #cc0000)',
+                        background: 'var(--accent-color)',
                         zIndex: 3,
                       }}
                     />
@@ -514,10 +511,9 @@ const Home = () => {
             <ScrollReveal direction="up" delay={0.4}>
               <Link
                 to="/menu"
+                className="btn-fire"
                 style={{
                   display: 'inline-block',
-                  background: '#cc0000',
-                  color: '#ffffff',
                   textDecoration: 'none',
                   fontFamily: 'var(--font-heading)',
                   fontWeight: 800,
@@ -527,10 +523,7 @@ const Home = () => {
                   padding: '18px 48px',
                   borderRadius: '2px',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 8px 30px rgba(200,0,0,0.4)',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(200,0,0,0.6)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(200,0,0,0.4)'; }}
               >
                 View Full Menu <FaArrowRight style={{ marginLeft: '10px' }} />
               </Link>
@@ -551,14 +544,14 @@ const Home = () => {
       {/* 8. Final CTA (Parallax) */}
       <section
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.92) 0%, rgba(40,0,0,0.75) 50%, rgba(0,0,0,0.92) 100%), url('/hd_sizzling_grill.png')`,
+          backgroundImage: `var(--hero-overlay), url('/hd_sizzling_grill.png')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed', /* CSS Parallax effect */
           padding: '140px 0',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: 'inset 0 0 100px rgba(0,0,0,1)' /* Dark edge vignette */
+          boxShadow: 'inset 0 0 100px var(--bg-primary)' /* Dark edge vignette */
         }}
       >
         {/* Glow behind text for better visibility */}
@@ -569,12 +562,12 @@ const Home = () => {
             transform: 'translate(-50%, -50%)',
             width: '800px', height: '800px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(150,0,0,0.2), transparent 60%)',
+            background: 'radial-gradient(circle, var(--border-glow), transparent 60%)',
             pointerEvents: 'none',
           }}
         />
 
-        <Container className="position-relative">
+        <Container className="parallax-cta-content position-relative">
           <ScrollReveal direction="up" delay={0.1}>
             <Row className="justify-content-center text-center">
               <Col md={9} lg={7}>
@@ -585,7 +578,7 @@ const Home = () => {
                     fontWeight: 800,
                     letterSpacing: '4px',
                     textTransform: 'uppercase',
-                    color: '#ff3333',
+                    color: 'var(--accent-color)',
                     display: 'block',
                     marginBottom: '16px',
                     textShadow: '0 2px 10px rgba(0,0,0,1)'
@@ -595,11 +588,11 @@ const Home = () => {
                 </span>
                 <h2
                   style={{
-                    color: '#ffffff',
+                    color: 'var(--text-main)',
                     fontSize: 'clamp(2.5rem, 6vw, 4rem)',
                     fontWeight: 900,
                     lineHeight: 1.1,
-                    textShadow: '0 5px 25px rgba(0,0,0,0.8)'
+                    textShadow: 'none'
                   }}
                 >
                   READY TO RUIN{' '}
@@ -615,7 +608,7 @@ const Home = () => {
                 </h2>
                 <p
                   style={{
-                    color: 'rgba(255,255,255,0.95)',
+                    color: 'var(--text-sub)',
                     fontSize: '1.2rem',
                     lineHeight: 1.8,
                     fontWeight: 500,

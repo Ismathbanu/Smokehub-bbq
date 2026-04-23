@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 
 const menuData = {
@@ -64,17 +65,17 @@ const menuData = {
 const DottedMenuItem = ({ title, desc, price }) => (
   <div className="mb-4">
     <div className="d-flex align-items-baseline mb-2">
-      <h5 style={{ color: '#ff3333', fontFamily: 'var(--font-heading)', fontWeight: 800, margin: 0, fontSize: '1.2rem', whiteSpace: 'nowrap' }}>
+      <h5 style={{ color: 'var(--accent-color)', fontFamily: 'var(--font-heading)', fontWeight: 800, margin: 0, fontSize: '1.2rem', whiteSpace: 'nowrap' }}>
         {title}
       </h5>
-      <div style={{ flexGrow: 1, borderBottom: '2px dotted rgba(255,255,255,0.2)', margin: '0 15px', position: 'relative', top: '-5px' }}></div>
+      <div style={{ flexGrow: 1, borderBottom: '2px dotted var(--border-glow)', margin: '0 15px', position: 'relative', top: '-5px' }}></div>
       {price && (
-        <span style={{ flexShrink: 0, display: 'flex', alignItems: 'center', color: '#fff', fontWeight: 800, fontSize: '1.1rem', letterSpacing: '1px' }}>
+        <span style={{ flexShrink: 0, display: 'flex', alignItems: 'center', color: 'var(--text-main)', fontWeight: 800, fontSize: '1.1rem', letterSpacing: '1px' }}>
           {price}
         </span>
       )}
     </div>
-    <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0, maxWidth: '90%' }}>
+    <p style={{ color: 'var(--text-sub)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0, maxWidth: '90%' }}>
       {desc}
     </p>
   </div>
@@ -82,12 +83,12 @@ const DottedMenuItem = ({ title, desc, price }) => (
 
 const MenuPage = () => {
   return (
-    <div style={{ backgroundColor: '#050505', color: '#fff' }}>
+    <div style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-main)' }}>
       
       {/* 1. Parallax Hero Banner */}
       <section
         style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(5,5,5,0.6), rgba(5,5,5,0.95)), url('/hd_sizzling_grill.png')`,
+          backgroundImage: `var(--hero-overlay), url('/hd_sizzling_grill.png')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -96,30 +97,26 @@ const MenuPage = () => {
           alignItems: 'center',
           justifyContent: 'center',
           textAlign: 'center',
-          borderBottom: '2px solid #220000'
+          borderBottom: '2px solid var(--border-glow)'
         }}
       >
         <ScrollReveal direction="up" delay={0.1}>
-          <span style={{ color: '#ff3333', letterSpacing: '4px', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '16px', fontSize: '1rem' }}>
+          <span style={{ color: 'var(--accent-color)', letterSpacing: '4px', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '16px', fontSize: '1rem' }}>
             The Smokehouse Experience
           </span>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900, textShadow: '0 10px 30px rgba(0,0,0,0.8)', margin: '0 0 40px' }}>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900, textShadow: '0 10px 30px rgba(0,0,0,0.4)', margin: '0 0 40px' }}>
             THE GRAND <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Menu</span>
           </h1>
           <Link
             to="/reservations"
+            className="btn-fire"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '12px',
-              background: '#cc0000',
-              color: '#fff', textDecoration: 'none',
+              textDecoration: 'none',
               fontFamily: 'var(--font-heading)', fontWeight: 800,
               fontSize: '0.9rem', letterSpacing: '2px', textTransform: 'uppercase',
               padding: '18px 48px', borderRadius: '4px',
-              boxShadow: '0 10px 35px rgba(200,0,0,0.4)',
-              transition: 'all 0.3s ease',
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.background = '#e60000'; e.currentTarget.style.boxShadow = '0 15px 45px rgba(200,0,0,0.6)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.boxShadow = '0 10px 35px rgba(200,0,0,0.4)'; }}
           >
             📅 Book Your Table
           </Link>
@@ -127,13 +124,13 @@ const MenuPage = () => {
       </section>
 
       {/* 2. The Chef's Collection Cards */}
-      <section style={{ padding: '80px 0', backgroundColor: '#080808' }}>
+      <section style={{ padding: '80px 0', backgroundColor: 'var(--bg-secondary)' }}>
         <Container>
           <div className="text-center mb-5">
-            <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: 900, fontSize: '2.5rem' }}>
-              The Chef's <span style={{ color: '#ff3333' }}>Collection</span>
+            <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: 900, fontSize: '2.5rem', color: 'var(--text-main)' }}>
+              The Chef's <span style={{ color: 'var(--accent-color)' }}>Collection</span>
             </h2>
-            <p style={{ color: '#aaa', maxWidth: '600px', margin: '0 auto' }}>Curated VIP masterpieces that define the Smoke Hub experience.</p>
+            <p style={{ color: 'var(--text-sub)', maxWidth: '600px', margin: '0 auto' }}>Curated VIP masterpieces that define the Smoke Hub experience.</p>
           </div>
 
           <Row className="g-4 justify-content-center">
@@ -147,12 +144,12 @@ const MenuPage = () => {
                 <ScrollReveal direction="up" delay={0.1 + (i * 0.1)}>
                   <div 
                     style={{
-                      background: 'linear-gradient(180deg, rgba(20,20,20,0.8), rgba(10,0,0,0.9))',
+                      background: 'var(--bg-primary)',
                       borderRadius: '16px',
                       padding: '30px 20px',
                       textAlign: 'center',
-                      border: '1px solid rgba(255,50,50,0.1)',
-                      boxShadow: '0 15px 40px rgba(0,0,0,0.5)',
+                      border: '1px solid var(--border-glow)',
+                      boxShadow: 'var(--card-shadow)',
                       transition: 'transform 0.3s ease',
                       cursor: 'default'
                     }}
@@ -164,16 +161,16 @@ const MenuPage = () => {
                         borderRadius: '50%',
                         margin: '0 auto 24px',
                         overflow: 'hidden',
-                        border: '4px solid #1a1a1a',
-                        boxShadow: '0 0 30px rgba(255,0,0,0.2)'
+                        border: '4px solid var(--bg-secondary)',
+                        boxShadow: '0 0 30px var(--border-glow)'
                       }}
                     >
                       <img src={dish.img} alt={dish.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
-                    <h5 style={{ color: '#ff3333', fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.2rem', marginBottom: '8px' }}>
+                    <h5 style={{ color: 'var(--accent-color)', fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.2rem', marginBottom: '8px' }}>
                       {dish.name}
                     </h5>
-                    <span style={{ color: '#777', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
+                    <span style={{ color: 'var(--text-sub)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
                       Signature Reserve
                     </span>
                   </div>
@@ -185,12 +182,12 @@ const MenuPage = () => {
       </section>
 
       {/* 3. Appetizers Layout (Split Parallax Image) */}
-      <section style={{ padding: '100px 0', backgroundColor: '#0a0a0a' }}>
+      <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-primary)' }}>
         <Container>
           <Row className="align-items-stretch g-5">
             <Col lg={7}>
               <ScrollReveal direction="left" delay={0.2}>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: '#ff3333', marginBottom: '40px' }}>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-color)', marginBottom: '40px' }}>
                   Appetizers
                 </h2>
                 <div style={{ paddingRight: '20px' }}>
@@ -206,14 +203,14 @@ const MenuPage = () => {
                   style={{
                     height: '100%',
                     minHeight: '850px',
-                    backgroundColor: '#111',
+                    backgroundColor: 'var(--bg-secondary)',
                     backgroundImage: "url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=1000&auto=format&fit=crop')", /* Assorted Tikka */
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
                     borderRadius: '16px',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.15)',
-                    border: '1px solid rgba(255,50,50,0.2)'
+                    boxShadow: 'var(--card-shadow)',
+                    border: '1px solid var(--border-glow)'
                   }}
                 />
               </ScrollReveal>
@@ -225,7 +222,7 @@ const MenuPage = () => {
       {/* 4. Full Width Parallax Divider (Soups & Salads over it) */}
       <section
         style={{
-          backgroundColor: '#111',
+          backgroundColor: 'var(--bg-primary)',
           backgroundImage: `url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -233,16 +230,16 @@ const MenuPage = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          borderTop: '2px solid rgba(255,50,50,0.2)',
-          borderBottom: '2px solid rgba(255,50,50,0.2)',
-          boxShadow: 'inset 0 0 100px rgba(0,0,0,0.9)',
+          borderTop: '2px solid var(--border-glow)',
+          borderBottom: '2px solid var(--border-glow)',
+          boxShadow: 'inset 0 0 100px var(--bg-primary)',
           padding: '120px 0'
         }}
       >
         <Container>
           <ScrollReveal direction="up" delay={0.1}>
-            <div style={{ background: 'rgba(5,5,5,0.85)', backdropFilter: 'blur(15px)', padding: '60px', borderRadius: '24px', border: '1px solid rgba(255,50,50,0.3)', boxShadow: '0 30px 60px rgba(0,0,0,0.8)' }}>
-              <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, color: '#ff3333', textTransform: 'uppercase', marginBottom: '40px', textAlign: 'center' }}>
+            <div style={{ background: 'var(--bg-primary)', padding: '60px', borderRadius: '24px', border: '1px solid var(--border-glow)', boxShadow: 'var(--card-shadow)' }}>
+              <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, color: 'var(--accent-color)', textTransform: 'uppercase', marginBottom: '40px', textAlign: 'center' }}>
                 Soups & Salads
               </h2>
               <Row>
@@ -258,12 +255,12 @@ const MenuPage = () => {
       </section>
 
       {/* 5. Main Dish Layout (Split Parallax Image) - Reverse */}
-      <section style={{ padding: '100px 0', backgroundColor: '#080808' }}>
+      <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-secondary)' }}>
         <Container>
           <Row className="align-items-stretch g-5 flex-lg-row-reverse">
             <Col lg={7}>
               <ScrollReveal direction="right" delay={0.2}>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: '#ff3333', marginBottom: '40px' }}>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-color)', marginBottom: '40px' }}>
                   Main Dish
                 </h2>
                 <div style={{ paddingLeft: '20px' }}>
@@ -279,14 +276,14 @@ const MenuPage = () => {
                   style={{
                     height: '100%',
                     minHeight: '850px',
-                    backgroundColor: '#111',
+                    backgroundColor: 'var(--bg-secondary)',
                     backgroundImage: "url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1000&auto=format&fit=crop')", /* Biryani/Indian Main */
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
                     borderRadius: '16px',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.15)',
-                    border: '1px solid rgba(255,50,50,0.2)'
+                    boxShadow: 'var(--card-shadow)',
+                    border: '1px solid var(--border-glow)'
                   }}
                 />
               </ScrollReveal>
@@ -296,12 +293,12 @@ const MenuPage = () => {
       </section>
 
       {/* 6. Desserts Layout (Text Left, Img Right) */}
-      <section style={{ padding: '100px 0', backgroundColor: '#0a0a0a', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-primary)' }}>
         <Container>
           <Row className="align-items-stretch g-5">
             <Col lg={7}>
               <ScrollReveal direction="left" delay={0.2}>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: '#ff3333', marginBottom: '40px' }}>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-color)', marginBottom: '40px' }}>
                   Desserts
                 </h2>
                 <div style={{ paddingRight: '20px' }}>
@@ -317,14 +314,14 @@ const MenuPage = () => {
                   style={{
                     height: '100%',
                     minHeight: '750px',
-                    backgroundColor: '#111',
+                    backgroundColor: 'var(--bg-secondary)',
                     backgroundImage: "url('https://images.unsplash.com/photo-1563805042-7684c8a9e9ce?q=80&w=1000&auto=format&fit=crop')", /* Reliable Lava Cake */
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
                     borderRadius: '16px',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.15)',
-                    border: '1px solid rgba(255,50,50,0.2)'
+                    boxShadow: 'var(--card-shadow)',
+                    border: '1px solid var(--border-glow)'
                   }}
                 />
               </ScrollReveal>
@@ -334,12 +331,12 @@ const MenuPage = () => {
       </section>
 
       {/* 7. Live Desserts Layout (Additional Dessert Section) */}
-      <section style={{ padding: '100px 0', backgroundColor: '#080808' }}>
+      <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-secondary)' }}>
         <Container>
           <Row className="align-items-stretch g-5 flex-lg-row-reverse">
             <Col lg={7}>
               <ScrollReveal direction="right" delay={0.2}>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: '#ff3333', marginBottom: '40px' }}>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-color)', marginBottom: '40px' }}>
                   Live Desserts
                 </h2>
                 <div style={{ paddingLeft: '20px' }}>
@@ -355,14 +352,14 @@ const MenuPage = () => {
                   style={{
                     height: '100%',
                     minHeight: '650px',
-                    backgroundColor: '#111',
+                    backgroundColor: 'var(--bg-secondary)',
                     backgroundImage: "url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1000&auto=format&fit=crop')", /* Reliable waffle image */
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
                     borderRadius: '16px',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.15)',
-                    border: '1px solid rgba(255,50,50,0.2)'
+                    boxShadow: 'var(--card-shadow)',
+                    border: '1px solid var(--border-glow)'
                   }}
                 />
               </ScrollReveal>
@@ -372,12 +369,12 @@ const MenuPage = () => {
       </section>
 
       {/* 8. Live & Special Layout (Img Left, Text Right) */}
-      <section style={{ padding: '100px 0', backgroundColor: '#0a0a0a', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ padding: '100px 0', backgroundColor: 'var(--bg-primary)', borderTop: '1px solid var(--border-glow)' }}>
         <Container>
           <Row className="align-items-stretch g-5">
             <Col lg={7}>
               <ScrollReveal direction="left" delay={0.2}>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: '#ff3333', marginBottom: '40px' }}>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-color)', marginBottom: '40px' }}>
                   Live & Special
                 </h2>
                 <div style={{ paddingRight: '20px' }}>
@@ -393,14 +390,14 @@ const MenuPage = () => {
                   style={{
                     height: '100%',
                     minHeight: '800px',
-                    backgroundColor: '#111',
+                    backgroundColor: 'var(--bg-secondary)',
                     backgroundImage: "url('https://images.unsplash.com/photo-1555396273-367ea4fc4db5?q=80&w=1000&auto=format&fit=crop')", /* Professional Live Grill */
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
                     borderRadius: '16px',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255,0,0,0.15)',
-                    border: '1px solid rgba(255,50,50,0.2)'
+                    boxShadow: 'var(--card-shadow)',
+                    border: '1px solid var(--border-glow)'
                   }}
                 />
               </ScrollReveal>

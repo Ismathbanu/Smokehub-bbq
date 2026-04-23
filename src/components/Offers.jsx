@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
-import { FaGift, FaUsers, FaGlassCheers, FaMoon, FaBirthdayCake, FaBriefcase, FaArrowRight } from 'react-icons/fa';
+import { FaGift, FaUsers, FaGlassCheers, FaMoon, FaBirthdayCake, FaBriefcase } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
@@ -11,7 +11,7 @@ const offersData = [
     title: 'Group Celebration Deal',
     desc: 'Planning a gathering? Groups of 10 or more get exclusive discounts on unlimited buffet packages plus a complimentary welcome drink.',
     highlight: 'Up to 15% Off',
-    color: '#ff3333',
+    color: 'var(--accent-color)',
   },
   {
     icon: <FaBirthdayCake size={32} />,
@@ -28,7 +28,7 @@ const offersData = [
     title: 'Corporate Package',
     desc: 'Premium customized buffet packages for teams with priority seating, dedicated service, and flexible pricing.',
     highlight: 'Exclusive Pricing',
-    color: '#ff3333',
+    color: 'var(--accent-color)',
   },
   {
     icon: <FaGlassCheers size={32} />,
@@ -52,7 +52,7 @@ const offersData = [
     title: 'Weekend Combos',
     desc: 'Every Saturday & Sunday, enjoy exclusive weekend combos with extra live grill items and premium dessert spreads.',
     highlight: 'Weekends Only',
-    color: '#ff3333',
+    color: 'var(--accent-color)',
   },
 ];
 
@@ -82,7 +82,7 @@ const textReveal = {
 
 const Offers = () => {
   return (
-    <section id="offers" style={{ backgroundColor: '#090909', padding: '120px 0', position: 'relative', overflow: 'hidden' }}>
+    <section id="offers" style={{ backgroundColor: 'var(--bg-primary)', padding: '120px 0', position: 'relative', overflow: 'hidden' }}>
       
       {/* Super bright background ambient glowing orb */}
       <div
@@ -126,7 +126,7 @@ const Offers = () => {
               fontWeight: 800,
               letterSpacing: '4px',
               textTransform: 'uppercase',
-              color: '#ff3333',
+              color: 'var(--accent-color)',
               display: 'block',
               marginBottom: '12px'
             }}
@@ -137,17 +137,17 @@ const Offers = () => {
             style={{
               fontSize: 'clamp(2.6rem, 5vw, 4.5rem)',
               fontWeight: 900,
-              color: '#ffffff',
+              color: 'var(--text-main)',
               lineHeight: 1.1,
               marginBottom: '20px',
               letterSpacing: '-1px',
-              textShadow: '0 4px 20px rgba(255,0,0,0.4)'
+              textShadow: 'none'
             }}
           >
             Premium <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Offers</span>
           </h2>
-          <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, #ff3333, transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
-          <p style={{ color: '#e0e0e0', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', fontWeight: 500 }}>
+          <div style={{ width: '80px', height: '4px', background: 'linear-gradient(90deg, transparent, var(--accent-color), transparent)', margin: '0 auto 24px', borderRadius: '4px' }} />
+          <p style={{ color: 'var(--text-sub)', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', fontWeight: 500 }}>
             Indulge more and save more. From grand birthday bashes to executive corporate luncheons, take advantage of our bright, bold, and luxurious specials.
           </p>
         </motion.div>
@@ -168,14 +168,14 @@ const Offers = () => {
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     style={{
                       height: '100%',
-                      background: 'linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(15,15,15,0.9) 100%)',
-                      border: `1px solid rgba(255,255,255,0.1)`,
+                      background: 'var(--bg-secondary)',
+                      border: `1px solid var(--border-glow)`,
                       borderTop: `2px solid ${offer.color}`,
                       borderRadius: '16px',
                       padding: '35px',
                       position: 'relative',
                       overflow: 'hidden',
-                      boxShadow: '0 15px 35px rgba(0,0,0,0.5)',
+                      boxShadow: 'var(--card-shadow)',
                       display: 'flex',
                       flexDirection: 'column',
                     }}
@@ -254,7 +254,7 @@ const Offers = () => {
                               fontFamily: 'var(--font-heading)',
                               fontSize: '1.4rem',
                               fontWeight: 900,
-                              color: '#ffffff',
+                              color: 'var(--text-main)',
                               margin: 0,
                               letterSpacing: '0.5px'
                             }}
@@ -264,7 +264,7 @@ const Offers = () => {
                         </div>
                       </div>
 
-                      <p style={{ color: '#d0d0d0', fontSize: '1.05rem', lineHeight: 1.7, flex: 1, fontWeight: 400 }}>
+                      <p style={{ color: 'var(--text-sub)', fontSize: '1.05rem', lineHeight: 1.7, flex: 1, fontWeight: 400 }}>
                         {offer.desc}
                       </p>
 
@@ -272,7 +272,7 @@ const Offers = () => {
                         style={{
                           marginTop: '24px',
                           paddingTop: '24px',
-                          borderTop: '1px solid rgba(255,255,255,0.08)',
+                          borderTop: '1px solid var(--border-glow)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between'
@@ -280,11 +280,10 @@ const Offers = () => {
                       >
                         <span
                           style={{
-                            color: '#ffffff',
+                            color: 'var(--text-main)',
                             fontFamily: 'var(--font-heading)',
                             fontWeight: 900,
                             fontSize: '1.15rem',
-                            textShadow: `0 0 10px ${offer.color}60`
                           }}
                         >
                           {offer.highlight}
@@ -326,7 +325,7 @@ const Offers = () => {
             to="/offers"
             style={{
               display: 'inline-block',
-              background: 'linear-gradient(135deg, #ff2222, #cc0000)',
+              background: 'var(--accent-color)',
               color: '#ffffff',
               textDecoration: 'none',
               fontFamily: 'var(--font-heading)',
@@ -338,10 +337,10 @@ const Offers = () => {
               borderRadius: '8px',
               border: 'none',
               transition: 'all 0.3s ease',
-              boxShadow: '0 8px 25px rgba(255,30,30,0.4)',
+              boxShadow: '0 8px 25px rgba(var(--accent-color-rgb), 0.4)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(255,30,30,0.6)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(255,30,30,0.4)'; }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(var(--accent-color-rgb), 0.6)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(var(--accent-color-rgb), 0.4)'; }}
           >
             View All Offers
           </Link>
@@ -352,7 +351,7 @@ const Offers = () => {
       <style>{`
         .offer-luxury-card:hover .shine-sweep {
            left: 150% !important;
-        }
+         }
       `}</style>
     </section>
   );

@@ -23,16 +23,16 @@ const Navigation = () => {
     >
       <Container>
         <Navbar.Brand as={NavLink} to="/" className="d-flex align-items-center gap-2">
-          <FaFire size={28} style={{ color: 'var(--fire-orange)' }} />
+          <FaFire size={28} style={{ color: 'var(--accent-color)' }} />
           <span style={{
             fontFamily: 'var(--font-heading)',
             fontSize: '1.6rem',
             fontWeight: 900,
-            color: '#fff',
+            color: 'var(--text-main)',
             letterSpacing: '1px',
             lineHeight: 1
           }}>
-            Smoke <span style={{ color: 'var(--fire-orange)' }}>Hub</span>
+            Smoke <span style={{ color: 'var(--accent-color)' }}>Hub</span>
           </span>
         </Navbar.Brand>
 
@@ -52,9 +52,8 @@ const Navigation = () => {
           <div className="ms-lg-4 mt-3 mt-lg-0" onClick={() => setExpanded(false)}>
             <NavLink 
               to="/reservations" 
+              className="btn-fire"
               style={{
-                background: '#cc0000',
-                color: '#fff',
                 fontFamily: 'var(--font-heading)',
                 fontWeight: 800,
                 fontSize: '0.75rem',
@@ -66,12 +65,8 @@ const Navigation = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 15px rgba(204,0,0,0.3)',
                 transition: 'all 0.3s ease',
-                border: 'none'
               }}
-              onMouseEnter={e => { e.currentTarget.style.background = '#e60000'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(204,0,0,0.5)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = '#cc0000'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(204,0,0,0.3)'; }}
             >
               📅 Book Now
             </NavLink>

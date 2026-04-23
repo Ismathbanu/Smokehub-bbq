@@ -14,7 +14,7 @@ const stats = [
 
 const AboutPage = () => {
   return (
-    <div style={{ backgroundColor: '#050505' }}>
+    <div style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* 1. Full Width Floating Ingredients Hero Banner */}
       <section
         style={{
@@ -24,18 +24,18 @@ const AboutPage = () => {
           alignItems: 'flex-start',
           justifyContent: 'center',
           paddingTop: '12vh',
-          backgroundColor: '#050505',
+          backgroundColor: 'var(--bg-primary)',
           backgroundImage: `url('/about_banner_bbq_wide.png')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center 75%',
-          borderBottom: '1px solid rgba(255,50,50,0.1)'
+          borderBottom: '1px solid var(--border-glow)'
         }}
       >
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.4) 100%)',
+            background: 'var(--hero-overlay)',
             pointerEvents: 'none',
             zIndex: 0
           }}
@@ -48,7 +48,7 @@ const AboutPage = () => {
                 fontFamily: 'var(--font-heading)',
                 fontSize: 'clamp(1.2rem, 2vw, 1.8rem)',
                 fontWeight: 700,
-                color: '#ffffff',
+                color: 'var(--text-main)',
                 letterSpacing: '3px',
                 display: 'block',
                 marginBottom: '10px',
@@ -62,7 +62,7 @@ const AboutPage = () => {
                 fontFamily: 'var(--font-heading)',
                 fontSize: 'clamp(3.5rem, 8vw, 6.5rem)',
                 fontWeight: 900,
-                color: '#ffffff',
+                color: 'var(--text-main)',
                 lineHeight: 1,
                 marginBottom: '40px',
                 textShadow: '0 5px 20px rgba(0,0,0,0.9)'
@@ -73,17 +73,18 @@ const AboutPage = () => {
 
             <p
               style={{
-                color: 'rgba(255,255,255,0.9)',
+                color: 'var(--text-main)',
                 fontSize: '1.15rem',
                 maxWidth: '700px',
                 margin: '0 auto',
                 lineHeight: 1.8,
                 fontWeight: 500,
-                textShadow: '0 2px 10px rgba(0,0,0,0.8)',
-                backgroundColor: 'rgba(0,0,0,0.4)',
+                textShadow: '0 2px 10px rgba(0,0,0,0.1)',
+                backgroundColor: 'var(--bg-overlay)',
                 padding: '20px 30px',
                 borderRadius: '12px',
-                backdropFilter: 'blur(5px)'
+                backdropFilter: 'blur(10px)',
+                border: '1px solid var(--border-glow)'
               }}
             >
               At Smoke Hub, we bring people together over fire, flavor, and unforgettable dining experiences.
@@ -97,9 +98,9 @@ const AboutPage = () => {
       {/* 2. Luxury Stats Bar */}
       <section
         style={{
-          background: 'linear-gradient(90deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%)',
+          background: 'var(--bg-secondary)',
           padding: '60px 0',
-          borderBottom: '1px solid rgba(255,50,50,0.2)'
+          borderBottom: '1px solid var(--border-glow)'
         }}
       >
         <Container>
@@ -111,7 +112,7 @@ const AboutPage = () => {
                     style={{
                       fontSize: '3rem',
                       fontWeight: 900,
-                      color: '#ffffff',
+                      color: 'var(--text-main)',
                       fontFamily: 'var(--font-heading)',
                       textShadow: '0 0 20px rgba(255,50,50,0.5)',
                       lineHeight: 1
@@ -121,7 +122,7 @@ const AboutPage = () => {
                   </div>
                   <div
                     style={{
-                      color: '#ff3333',
+                      color: 'var(--accent-color)',
                       textTransform: 'uppercase',
                       fontSize: '0.85rem',
                       fontWeight: 800,
@@ -139,9 +140,9 @@ const AboutPage = () => {
       </section>
 
       {/* 3. Split About Section - Our Philosophy */}
-      <section style={{ backgroundColor: '#070707', padding: '120px 0', position: 'relative' }}>
+      <section style={{ backgroundColor: 'var(--bg-primary)', padding: '120px 0', position: 'relative' }}>
         {/* Subtle background glow */}
-        <div style={{ position: 'absolute', top: '10%', right: '5%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(200,0,0,0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '10%', right: '5%', width: '400px', height: '400px', background: 'radial-gradient(circle, var(--border-glow) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
         <Container style={{ position: 'relative', zIndex: 1 }}>
           <Row className="align-items-center g-5">
@@ -154,13 +155,13 @@ const AboutPage = () => {
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     borderRadius: '12px',
-                    border: '1px solid rgba(255,50,50,0.2)',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.9), 0 0 30px rgba(255,0,0,0.1)',
+                    border: '1px solid var(--border-glow)',
+                    boxShadow: '0 20px 50px rgba(0,0,0,0.9)',
                     position: 'relative',
                     overflow: 'hidden'
                   }}
                 >
-                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.3)' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'var(--hero-overlay)' }} />
 
                   {/* Luxury Play Button */}
                   <motion.div
@@ -171,19 +172,19 @@ const AboutPage = () => {
                       style={{
                         width: '90px',
                         height: '90px',
-                        background: 'rgba(20,20,20,0.6)',
+                        background: 'var(--bg-secondary)',
                         backdropFilter: 'blur(10px)',
-                        border: '2px solid rgba(255,50,50,0.5)',
+                        border: '2px solid var(--border-glow)',
                         borderRadius: '50%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         cursor: 'pointer',
-                        boxShadow: '0 0 30px rgba(255,0,0,0.3)',
+                        boxShadow: '0 0 30px var(--border-glow)',
                         paddingLeft: '6px'
                       }}
                     >
-                      <FaPlay size={30} style={{ color: '#ff3333' }} />
+                      <FaPlay size={30} style={{ color: 'var(--accent-color)' }} />
                     </div>
                   </motion.div>
                 </div>
@@ -194,7 +195,7 @@ const AboutPage = () => {
               <ScrollReveal direction="right" delay={0.3}>
                 <span
                   style={{
-                    color: '#ff3333',
+                    color: 'var(--accent-color)',
                     fontWeight: 800,
                     letterSpacing: '3px',
                     textTransform: 'uppercase',
@@ -207,7 +208,7 @@ const AboutPage = () => {
                 </span>
 
                 <h2
-                  style={{ color: '#ffffff', fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.2, fontWeight: 900, marginBottom: '8px' }}
+                  style={{ color: 'var(--text-main)', fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.2, fontWeight: 900, marginBottom: '8px' }}
                 >
                   WHERE GREAT FOOD MEETS
                 </h2>
@@ -224,13 +225,13 @@ const AboutPage = () => {
                 </span>
                 <div className="premium-glow-line" style={{ width: '60px', marginBottom: '30px' }} />
 
-                <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '20px' }}>
+                <p style={{ color: 'var(--text-sub)', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '20px' }}>
                   Whether it's a casual family gathering, a corporate team outing, or a grand celebration,
                   Smoke Hub is perfectly designed to host your special memories. We believe food tastes
                   better when shared with the people you love.
                 </p>
 
-                <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '40px' }}>
+                <p style={{ color: 'var(--text-sub)', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: '40px' }}>
                   Enjoy our signature skewers sizzling right at your table, followed by a lavish spread
                   of international and authentic local delicacies. Every visit is a vibrant and hearty feast.
                 </p>
@@ -238,20 +239,20 @@ const AboutPage = () => {
                 {/* Platinum Features List */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <FaCheckCircle size={20} style={{ color: '#ff3333' }} />
-                    <span style={{ color: '#e0e0e0', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Expert Chefs</span>
+                    <FaCheckCircle size={20} style={{ color: 'var(--accent-color)' }} />
+                    <span style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Expert Chefs</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <FaCheckCircle size={20} style={{ color: '#ff3333' }} />
-                    <span style={{ color: '#e0e0e0', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>5-Star Hygiene</span>
+                    <FaCheckCircle size={20} style={{ color: 'var(--accent-color)' }} />
+                    <span style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>5-Star Hygiene</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <FaCheckCircle size={20} style={{ color: '#ff3333' }} />
-                    <span style={{ color: '#e0e0e0', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Fresh Ingredients</span>
+                    <FaCheckCircle size={20} style={{ color: 'var(--accent-color)' }} />
+                    <span style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Fresh Ingredients</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <FaCheckCircle size={20} style={{ color: '#ff3333' }} />
-                    <span style={{ color: '#e0e0e0', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Live Experience</span>
+                    <FaCheckCircle size={20} style={{ color: 'var(--accent-color)' }} />
+                    <span style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.95rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Live Experience</span>
                   </div>
                 </div>
               </ScrollReveal>
@@ -261,13 +262,13 @@ const AboutPage = () => {
       </section>
 
       {/* 4. Core Values Section */}
-      <section style={{ backgroundColor: '#090909', padding: '100px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '100px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <Container>
           <ScrollReveal direction="up" delay={0.1}>
             <div className="text-center mb-5 pb-3">
               <span
                 style={{
-                  color: '#ff3333',
+                  color: 'var(--accent-color)',
                   fontWeight: 800,
                   letterSpacing: '3px',
                   textTransform: 'uppercase',
@@ -278,7 +279,7 @@ const AboutPage = () => {
               >
                 What We Stand For
               </span>
-              <h2 style={{ color: '#ffffff', fontSize: '3rem', fontWeight: 900, marginBottom: '20px' }}>
+              <h2 style={{ color: 'var(--text-main)', fontSize: '3rem', fontWeight: 900, marginBottom: '20px' }}>
                 Our <span className="premium-glow-text" style={{ fontSize: '1.2em' }}>Values</span>
               </h2>
               <div className="premium-glow-line" style={{ width: '120px', margin: '0 auto' }} />
@@ -295,15 +296,15 @@ const AboutPage = () => {
               <Col sm={6} lg={3} key={i}>
                 <ScrollReveal direction="up" delay={0.15 + i * 0.1}>
                   <motion.div
-                    whileHover={{ y: -10, borderColor: 'rgba(255,50,50,0.4)' }}
+                    whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
                     style={{
-                      background: 'linear-gradient(180deg, rgba(20,20,20,0.6) 0%, rgba(10,10,10,0.9) 100%)',
-                      border: '1px solid rgba(255,50,50,0.1)',
+                      background: 'var(--bg-primary)',
+                      border: '1px solid var(--border-glow)',
                       borderRadius: '12px',
                       padding: '44px 25px 36px',
                       height: '100%',
                       transition: 'border-color 0.3s ease',
-                      boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+                      boxShadow: 'var(--card-shadow)',
                       cursor: 'default'
                     }}
                   >
@@ -325,11 +326,11 @@ const AboutPage = () => {
                       />
                     </motion.div>
                     <h5
-                      style={{ color: '#ffffff', fontFamily: 'var(--font-heading)', fontSize: '1.15rem', fontWeight: 800, marginBottom: '16px' }}
+                      style={{ color: 'var(--text-main)', fontFamily: 'var(--font-heading)', fontSize: '1.15rem', fontWeight: 800, marginBottom: '16px' }}
                     >
                       {val.title}
                     </h5>
-                    <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>
+                    <p style={{ color: 'var(--text-sub)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>
                       {val.desc}
                     </p>
                   </motion.div>

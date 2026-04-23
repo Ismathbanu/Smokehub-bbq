@@ -12,11 +12,10 @@ const Footer = () => {
 
   return (
     <footer
+      className="footer"
       style={{
-        backgroundColor: '#050505',
         paddingTop: '80px',
         paddingBottom: '0',
-        borderTop: '1px solid rgba(255, 107, 0, 0.15)',
       }}
     >
       <Container>
@@ -24,17 +23,17 @@ const Footer = () => {
           {/* Brand Column */}
           <Col lg={4} className="mb-4 mb-lg-0">
             <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none mb-4">
-              <FaFire size={28} style={{ color: 'var(--fire-orange)' }} />
+              <FaFire size={28} style={{ color: 'var(--accent-color)' }} />
               <span
                 style={{
                   fontFamily: 'var(--font-heading)',
                   fontSize: '1.7rem',
                   fontWeight: 900,
-                  color: '#fff',
+                  color: 'var(--text-main)',
                   letterSpacing: '1px',
                 }}
               >
-                Smoke <span style={{ color: 'var(--fire-orange)' }}>Hub</span>
+                Smoke <span style={{ color: 'var(--accent-color)' }}>Hub</span>
               </span>
             </Link>
             <p
@@ -141,7 +140,7 @@ const Footer = () => {
             </h6>
             {['T Nagar, Chennai', 'Chromepet, Chennai', 'Anna Nagar, Madurai'].map((b) => (
               <div key={b} className="d-flex align-items-center gap-2 mb-2">
-                <FaMapMarkerAlt style={{ color: 'var(--fire-orange)', fontSize: '0.8rem' }} />
+                <FaMapMarkerAlt style={{ color: 'var(--accent-color)', fontSize: '0.8rem' }} />
                 <span style={{ color: 'var(--text-gray)', fontSize: '0.88rem' }}>{b}</span>
               </div>
             ))}
@@ -179,7 +178,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div
           className="py-4 d-flex flex-wrap justify-content-between align-items-center gap-3"
-          style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+          style={{ borderTop: '1px solid var(--border-glow)' }}
         >
           <p style={{ color: 'var(--text-dim)', fontSize: '0.83rem', margin: 0 }}>
             &copy; {year} Smoke Hub. All Rights Reserved | Powered by DGbird Media.

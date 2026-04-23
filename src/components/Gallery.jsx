@@ -73,7 +73,7 @@ const Gallery = () => {
   }, [animate]);
 
   return (
-    <section id="gallery" style={{ backgroundColor: 'var(--dark-bg)', padding: '110px 0', position: 'relative', overflow: 'hidden' }}>
+    <section id="gallery" style={{ backgroundColor: 'var(--bg-primary)', padding: '110px 0', position: 'relative', overflow: 'hidden' }}>
       <Container>
         <ScrollReveal direction="up" delay={0.1}>
           <div className="text-center mb-5">
@@ -144,12 +144,12 @@ const Gallery = () => {
           height: 340px;
           border-radius: 16px;
           overflow: hidden;
-          background: #111;
+          background: var(--bg-secondary);
           transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
         .scroll-strip-img:hover {
           transform: translateY(-6px) scale(1.02);
-          box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 20px rgba(200,0,0,0.15);
+          box-shadow: 0 16px 40px rgba(0,0,0,0.08);
         }
 
         .scroll-strip-img img {
@@ -167,13 +167,13 @@ const Gallery = () => {
         .scroll-strip-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 55%);
-          opacity: 0.6;
+          background: var(--hero-overlay);
+          opacity: 0.8;
           transition: opacity 0.4s ease;
         }
         .scroll-strip-img:hover .scroll-strip-overlay {
           opacity: 1;
-          background: linear-gradient(to top, rgba(140,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+          background: linear-gradient(to top, var(--accent-deep) 0%, transparent 80%);
         }
 
         .scroll-strip-label-wrap {
@@ -213,11 +213,11 @@ const Gallery = () => {
         }
         .scroll-strip-fade-l {
           left: 0;
-          background: linear-gradient(to right, var(--dark-bg), transparent);
+          background: linear-gradient(to right, var(--bg-primary), transparent);
         }
         .scroll-strip-fade-r {
           right: 0;
-          background: linear-gradient(to left, var(--dark-bg), transparent);
+          background: linear-gradient(to left, var(--bg-primary), transparent);
         }
 
         /* ===== RESPONSIVE ===== */

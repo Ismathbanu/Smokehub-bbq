@@ -26,7 +26,7 @@ const GalleryPage = () => {
   const filtered = filter === 'All' ? galleryItems : galleryItems.filter((g) => g.category === filter);
 
   return (
-    <div style={{ backgroundColor: 'var(--dark-bg)' }}>
+    <div style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Page Hero */}
       <div
         className="page-hero"
@@ -36,11 +36,11 @@ const GalleryPage = () => {
           <span className="section-eyebrow">Visual Journey</span>
           <h1
             className="text-white"
-            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900 }}
+            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900, color: 'var(--text-main)' }}
           >
             A Feast For The <span style={{ color: 'var(--fire-orange)' }}>Senses</span>
           </h1>
-          <p className="mt-3" style={{ color: 'var(--text-gray)', maxWidth: '600px', margin: '12px auto 0' }}>
+          <p className="mt-3" style={{ color: 'var(--text-sub)', maxWidth: '600px', margin: '12px auto 0' }}>
             Feel the warmth, smell the smoke, and taste the experience before you even arrive.
           </p>
         </div>
@@ -59,7 +59,7 @@ const GalleryPage = () => {
                     ? 'linear-gradient(135deg, var(--fire-orange), var(--fire-red))'
                     : 'rgba(255,255,255,0.04)',
                   border: filter === cat ? 'none' : '1px solid rgba(255,107,0,0.2)',
-                  color: filter === cat ? 'white' : 'var(--text-gray)',
+                  color: filter === cat ? 'white' : 'var(--text-sub)',
                   padding: '10px 24px',
                   borderRadius: '4px',
                   fontFamily: 'var(--font-heading)',
